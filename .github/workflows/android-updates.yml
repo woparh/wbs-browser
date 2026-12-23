@@ -38,7 +38,12 @@ jobs:
             else
               gh release download "$RELEASE_TAG" --repo woparh/wbs-browser --pattern android-update.json --dir "$work"
               gh api 'repos/woparh/wbs-browser/contents/updates/android.json?ref=main' > "$work/current.json"
-              python3 scripts/publish_android_manifest.py --manifest "$work/android-update.json" --release "$work/release.json" --current-meta "$work/current.json" --output "$work/update.json"
+              delta_args=()
+              if jq -e '.assets | any(.name == "android-deltas.json")' "$work/release.json" > /dev/null; then
+                gh release download "$RELEASE_TAG" --repo woparh/wbs-browser --pattern android-deltas.json --dir "$work"
+                delta_args=(--delta "$work/android-deltas.json")
+              fi
+              python3 scripts/publish_android_manifest.py --manifest "$work/android-update.json" --release "$work/release.json" --current-meta "$work/current.json" --output "$work/update.json" "${delta_args[@]}"
               if [[ -f "$work/update.json" ]]; then
                 gh api --method PUT repos/woparh/wbs-browser/contents/updates/android.json --input "$work/update.json" --jq '.commit.sha'
               fi
