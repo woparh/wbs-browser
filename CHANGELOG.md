@@ -1,5 +1,23 @@
 # История версий / Changelog
 
+## 0.1.3 — 23 декабря 2026
+
+- Компактное меню с фирменным объёмным логотипом.
+- Обновлённый вертикальный менеджер вкладок.
+- Новые палитры, галерея фонов и регулировка непрозрачности.
+- Вкладки, закрепления и настройки сохраняются при обновлении.
+- GeckoView: обновление с 0.1.2 занимает около 1,95 МБ.
+
+### English
+
+- Compact menu with the official WBS logo.
+- Redesigned vertical tab manager.
+- New palettes, wallpaper gallery and adjustable glass opacity.
+- Tabs, pins and settings are retained on update.
+- GeckoView: verified 1.95 MB incremental update from 0.1.2.
+
+---
+
 ## 0.1.2 — 23 декабря 2026
 
 - Сохранение списка обычных вкладок при перезапуске и обновлении, с возможностью отключения.
