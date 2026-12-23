@@ -1,0 +1,20 @@
+name: Идея / Feature request
+description: Suggest an improvement / Предложить улучшение
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem should it solve? / Какую проблему решаем?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed experience / Как должно работать?
+    validations:
+      required: true
+  - type: dropdown
+    id: edition
+    attributes:
+      label: Edition / Редакция
+      options: [Both Android editions, Lite (Chromium), GeckoView, Windows, Not sure / Не знаю]
