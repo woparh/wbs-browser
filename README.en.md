@@ -17,6 +17,9 @@ Two Android editions · Windows under development.
 
 ---
 
+> [!WARNING]
+> **Before installing.** WBS Browser is a public test build. Google developer verification has not yet been completed, so Google Play Protect may warn about or block installation. Download APKs only from official GitHub Releases and verify SHA-256. Keep system protection enabled. If installation is blocked, [report an issue](https://github.com/woparh/wbs-browser/issues/new/choose).
+
 ## Downloads
 
 **Current public test release:** [0.1.0-alpha.7](https://github.com/woparh/wbs-browser/releases/tag/v0.1.0-alpha.7).
@@ -81,7 +84,7 @@ This is a public alpha, not a stable release. Account synchronization and the Wi
 
 [Architecture](docs/ARCHITECTURE.md) · [Updates](docs/UPDATES.md) · [Changelog](CHANGELOG.md) · [Report an issue](https://github.com/woparh/wbs-browser/issues/new/choose)
 
-**Important:** these test APKs have not yet completed official Google developer verification. Play Protect may warn about installation; keep system protection enabled. Physical ARM64 GeckoView installation is still being verified.
+GeckoView installation on a physical Android 14 ARM64 device has been confirmed. Compatibility across other devices is still being verified.
 
 ## Windows
 
