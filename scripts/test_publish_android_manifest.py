@@ -1,6 +1,8 @@
 import copy
+import hashlib
+import json
 import unittest
-from publish_android_manifest import validate, decode, PACKAGE, ENDINGS, REPO
+from publish_android_manifest import validate, validate_delta, decode, PACKAGE, ENDINGS, REPO
 
 BASE = {'schema': 1, 'editions': {edition: {
     'packageId': package, 'versionCode': 5,
@@ -59,6 +61,44 @@ class ManifestTest(unittest.TestCase):
     def test_del_and_bidi_notes(self):
         for c in ('\x7f','\u202e','\u2066'):
             m, r = fixture(); m['editions']['lite']['changes'] = ['a'+c+'b']; self.assertRaises(ValueError, validate, m, r, BASE)
+
+
+class DeltaManifestTest(unittest.TestCase):
+    def delta_fixture(self):
+        target, release = fixture()
+        base = BASE['editions']['gecko']; new = target['editions']['gecko']; tag = release['tag_name']
+        name = f"WBS-Browser-Android-{tag[1:]}-GeckoView-from-{base['versionCode']}.wbsdlt"
+        url = f'https://github.com/{REPO}/releases/download/{tag}/{name}'
+        d = {'packageId': PACKAGE['gecko'], 'fromVersionCode': base['versionCode'], 'fromSizeBytes': base['sizeBytes'], 'fromSha256': base['sha256'], 'toVersionCode':new['versionCode'], 'toSizeBytes':new['sizeBytes'], 'toSha256': new['sha256'], 'patchUrl':url,'patchSizeBytes':200, 'patchSha256':'c'*64}
+        release['assets'].append({'name':name, 'state':'uploaded','browser_download_url':url,'size':200,'digest':'sha256:'+'c'*64})
+        return {'schema':1,'deltas':[d]},target,release
+
+    def seal(self, sidecar, release):
+        raw = json.dumps(sidecar).encode()
+        release['assets'].append({'name':'android-deltas.json','state':'uploaded','browser_download_url':f"https://github.com/{REPO}/releases/download/{release['tag_name']}/android-deltas.json",'size':len(raw),'digest':'sha256:'+hashlib.sha256(raw).hexdigest()})
+        return raw
+
+    def test_delta(self):
+        s,m,r=self.delta_fixture(); self.assertEqual(validate_delta(self.seal(s,r),m,r,BASE),s['deltas'][0])
+    def test_mismatch_fields(self):
+        for k,v in [('fromVersionCode',4),('toVersionCode',5),('fromSizeBytes',123),('toSizeBytes',321),('packageId','bad'),('fromSha256','a'*64),('toSha256','a'*64),('patchUrl','https://other.invalid/file'),('patchSha256','x'*64),('patchSizeBytes',1234),('patchSizeBytes',100)]:
+            with self.subTest(field=k):
+                s,m,r=self.delta_fixture(); s['deltas'][0][k]=v; self.assertRaises(ValueError,validate_delta,self.seal(s,r),m,r,BASE)
+    def test_meta_digest(self):
+        s,m,r=self.delta_fixture(); raw=self.seal(s,r); r['assets'][-1]['digest']='sha256:'+'0'*64; self.assertRaises(ValueError,validate_delta,raw,m,r,BASE)
+    def test_patch_digest(self):
+        s,m,r=self.delta_fixture(); r['assets'][-1]['digest']='sha256:'+'0'*64; self.assertRaises(ValueError,validate_delta,self.seal(s,r),m,r,BASE)
+    def test_extra_patch(self):
+        s,m,r=self.delta_fixture(); r['assets'].append({'name':'extra.wbsdlt'}); self.assertRaises(ValueError,validate_delta,self.seal(s,r),m,r,BASE)
+    def test_duplicate_delta(self):
+        s,m,r=self.delta_fixture(); s['deltas']*=2; self.assertRaises(ValueError,validate_delta,self.seal(s,r),m,r,BASE)
+    def test_stable_release(self):
+        m,r=fixture();r['tag_name']='v0.1.1'
+        for e,v in m['editions'].items():
+            v['versionName']=v['versionName'].replace('0.1.0-alpha.6','0.1.1'); v['apkUrl']=v['apkUrl'].replace('0.1.0-alpha.6','0.1.1')
+        for a in r['assets']:
+            a['name']=a['name'].replace('0.1.0-alpha.6','0.1.1'); a['browser_download_url']=a['browser_download_url'].replace('0.1.0-alpha.6','0.1.1')
+        self.assertEqual(validate(m,r,BASE),m)
 
 
 if __name__ == '__main__':
