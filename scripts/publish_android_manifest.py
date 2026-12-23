@@ -10,7 +10,7 @@ REPO = "woparh/wbs-browser"
 PACKAGE = {"lite": "ru.wopblockstudio.nextandroid.lite", "gecko": "ru.wopblockstudio.nextandroid"}
 ENDINGS = {"lite": "Lite.apk", "gecko": "GeckoView-arm64.apk"}
 FIELDS = {"packageId", "versionCode", "versionName", "apkUrl", "sizeBytes", "sha256", "changes"}
-TAG = re.compile(r"v[0-9]+\.[0-9]+\.[0-9]+(?:-alpha\.[0-9]+|-beta\.[0-9]+|-rc\.[0-9]+)?\Z")
+TAG = re.compile(r"v[0-9]{1,5}\.[0-9]{1,5}\.[0-9]{1,5}(?:-(?:alpha|beta|rc)\.[0-9]{1,5})?\Z")
 DIGEST = re.compile(r"[0-9a-f]{64}\Z")
 
 
@@ -36,7 +36,7 @@ def validate(candidate, release, current):
     tag = release.get("tag_name", "")
     require(isinstance(tag, str) and TAG.fullmatch(tag), "unsupported tag")
     require(release.get("draft") is False, "release must be published")
-    require(set(candidate) == {"schema", "editions"} and type(candidate["schema"]) is int and candidate["schema"] == 1, "schema")
+    require(isinstance(candidate, dict) and set(candidate) == {"schema", "editions"} and type(candidate["schema"]) is int and candidate["schema"] == 1, "schema")
     editions = candidate["editions"]
     require(isinstance(editions, dict) and set(editions) == set(PACKAGE), "editions")
     require(isinstance(release.get("assets"), list), "release assets")
@@ -51,11 +51,16 @@ def validate(candidate, release, current):
         require(item["packageId"] == package, "wrong package")
         require(type(item["versionCode"]) is int and 0 < item["versionCode"] <= 2100000000, "version code")
         require(item["versionName"] == tag[1:] + ("-lite" if edition == "lite" else ""), "version name")
-        require(type(item["sizeBytes"]) is int and 0 < item["sizeBytes"] < 2 * 1024**3, "asset size")
+        require(type(item["sizeBytes"]) is int and 1024 <= item["sizeBytes"] <= 256 * 1024**2, "asset size")
         require(isinstance(item["sha256"], str) and DIGEST.fullmatch(item["sha256"]), "checksum")
         require(isinstance(item["changes"], list) and 1 <= len(item["changes"]) <= 12, "changelog")
         for change in item["changes"]:
-            require(isinstance(change, str) and 1 <= len(change) <= 300 and not any(ord(c) < 32 for c in change), "changelog entry")
+            require(isinstance(change, str) and change == change.strip() and bool(change), "changelog entry")
+            try:
+                units = len(change.encode("utf-16-le")) // 2
+            except UnicodeEncodeError as exc:
+                raise ValueError("invalid changelog unicode") from exc
+            require(units <= 280 and not any(ord(c) < 32 or ord(c) == 127 or 0x202A <= ord(c) <= 0x202E or 0x2066 <= ord(c) <= 0x2069 for c in change), "changelog entry")
         name = f"WBS-Browser-Android-{tag[1:]}-{ENDINGS[edition]}"
         url = f"https://github.com/{REPO}/releases/download/{tag}/{name}"
         require(item["apkUrl"] == url, "unexpected asset URL")
