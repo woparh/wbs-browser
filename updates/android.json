@@ -3,32 +3,32 @@
   "editions": {
     "lite": {
       "packageId": "ru.wopblockstudio.nextandroid.lite",
-      "versionCode": 21,
-      "versionName": "0.1.14-lite",
-      "apkUrl": "https://github.com/woparh/wbs-browser/releases/download/v0.1.14/WBS-Browser-Android-0.1.14-Lite.apk",
-      "sizeBytes": 1718608,
-      "sha256": "7de6f81c2fd73d1e7a2d0f0fdb9b136204d1e7ffc3a07ce5c5472f982ac39e53",
+      "versionCode": 23,
+      "versionName": "0.1.15-lite",
+      "apkUrl": "https://github.com/woparh/wbs-browser/releases/download/v0.1.15/WBS-Browser-Android-0.1.15-Lite.apk",
+      "sizeBytes": 1726640,
+      "sha256": "c4a5ace2f8885a654d76b0a29a577ce4d58ccff620c0b32e0d57140019381867",
       "changes": [
-        "Две отдельные стеклянные плашки поверх самой страницы, без задней заливки. | EN: Two separate glass plates over the live page, without a solid backing.",
-        "Полноэкранный режим и мини-окно больше не должны показывать панели браузера; поля видео чёрные, без обрезания пропорций. | EN: Fullscreen and picture-in-picture keep browser chrome hidden, with black letterboxing.",
-        "Медиаплеер получил округлённые панели и обновлённые кнопки. | EN: The media player has rounded panels and refined controls.",
-        "Убраны повторные снимки сайтов, автоматическая медиаслужба временно отключена; добавлена обработка остановки движка. | EN: Removed repeated page captures, disabled the auxiliary media service and hardened renderer recovery.",
-        "В разделе «О браузере» добавлена локальная диагностика сбоев Android. | EN: Local Android crash diagnostics are available in About."
+        "Исправлен вылет при поиске с главной, выборе подсказки или ярлыка. | EN: Fixed a crash when submitting a Home search, choosing a suggestion or opening a shortcut.",
+        "Мини-окно временно отключено из-за ошибок воспроизведения. Обычный плеер и полноэкранный режим остаются. | EN: Picture-in-picture is temporarily disabled due to playback issues. The media player and fullscreen video remain available.",
+        "При выходе из полноэкранного видео кнопкой «Назад» браузер пытается сохранить воспроизведение, если сайт его поддерживает. | EN: Leaving fullscreen with Back preserves playback where the site supports it.",
+        "Уменьшена нагрузка при переходах и обработка ошибок перенаправления стала точнее. | EN: Reduced navigation overhead and improved redirect error handling.",
+        "Расширена локальная диагностика вылетов: отдельно основной процесс и последний Java-сбой, без отправки личных данных. | EN: Local crash diagnostics now prioritize the main process and include a sanitized last Java exception."
       ]
     },
     "gecko": {
       "packageId": "ru.wopblockstudio.nextandroid",
-      "versionCode": 21,
-      "versionName": "0.1.14",
-      "apkUrl": "https://github.com/woparh/wbs-browser/releases/download/v0.1.14/WBS-Browser-Android-0.1.14-GeckoView-arm64.apk",
-      "sizeBytes": 105397961,
-      "sha256": "06ec2772dd8c5ca03b6abe9d76bc81c57d999fd03568c21ce5446041f0c24b38",
+      "versionCode": 23,
+      "versionName": "0.1.15",
+      "apkUrl": "https://github.com/woparh/wbs-browser/releases/download/v0.1.15/WBS-Browser-Android-0.1.15-GeckoView-arm64.apk",
+      "sizeBytes": 105414345,
+      "sha256": "78ec0ea14da36969b9cfc68530e07cf525de774dce014667123f2d9a98b12418",
       "changes": [
-        "Две отдельные стеклянные плашки поверх самой страницы, без задней заливки. | EN: Two separate glass plates over the live page, without a solid backing.",
-        "Полноэкранный режим и мини-окно больше не должны показывать панели браузера; поля видео чёрные, без обрезания пропорций. | EN: Fullscreen and picture-in-picture keep browser chrome hidden, with black letterboxing.",
-        "Медиаплеер получил округлённые панели и обновлённые кнопки. | EN: The media player has rounded panels and refined controls.",
-        "Убраны повторные снимки сайтов, автоматическая медиаслужба временно отключена; добавлена обработка остановки движка. | EN: Removed repeated page captures, disabled the auxiliary media service and hardened renderer recovery.",
-        "В разделе «О браузере» добавлена локальная диагностика сбоев Android. | EN: Local Android crash diagnostics are available in About."
+        "Исправлен вылет при поиске с главной, выборе подсказки или ярлыка. | EN: Fixed a crash when submitting a Home search, choosing a suggestion or opening a shortcut.",
+        "Мини-окно временно отключено из-за ошибок воспроизведения. Обычный плеер и полноэкранный режим остаются. | EN: Picture-in-picture is temporarily disabled due to playback issues. The media player and fullscreen video remain available.",
+        "При выходе из полноэкранного видео кнопкой «Назад» браузер пытается сохранить воспроизведение, если сайт его поддерживает. | EN: Leaving fullscreen with Back preserves playback where the site supports it.",
+        "Уменьшена нагрузка при переходах и обработка ошибок перенаправления стала точнее. | EN: Reduced navigation overhead and improved redirect error handling.",
+        "Расширена локальная диагностика вылетов: отдельно основной процесс и последний Java-сбой, без отправки личных данных. | EN: Local crash diagnostics now prioritize the main process and include a sanitized last Java exception."
       ]
     }
   }
