@@ -19,12 +19,12 @@ Two Android editions · Windows under development.
 
 ## Downloads
 
-**Current public test release:** [0.1.0-alpha.6](https://github.com/woparh/wbs-browser/releases/tag/v0.1.0-alpha.6).
+**Current public test release:** [0.1.0-alpha.7](https://github.com/woparh/wbs-browser/releases/tag/v0.1.0-alpha.7).
 
 | Edition | Rendering engine | APK | Download |
 | --- | --- | ---: | --- |
-| Lite | Android system WebView (Chromium) | 1.31 MiB | [Lite APK](https://github.com/woparh/wbs-browser/releases/download/v0.1.0-alpha.6/WBS-Browser-Android-0.1.0-alpha.6-Lite.apk) |
-| GeckoView | Mozilla GeckoView, bundled (ARM64) | 101.56 MiB | [GeckoView APK](https://github.com/woparh/wbs-browser/releases/download/v0.1.0-alpha.6/WBS-Browser-Android-0.1.0-alpha.6-GeckoView-arm64.apk) |
+| Lite | Android system WebView (Chromium) | 1.32 MiB | [Lite APK](https://github.com/woparh/wbs-browser/releases/download/v0.1.0-alpha.7/WBS-Browser-Android-0.1.0-alpha.7-Lite.apk) |
+| GeckoView | Mozilla GeckoView, bundled (ARM64) | 101.57 MiB | [GeckoView APK](https://github.com/woparh/wbs-browser/releases/download/v0.1.0-alpha.7/WBS-Browser-Android-0.1.0-alpha.7-GeckoView-arm64.apk) |
 
 Both apps are displayed as **WBS Browser** and have separate application IDs. They share the interface but rendering capabilities may differ. Choose Lite for a small download, or GeckoView for an embedded rendering engine. The builds are available for public alpha testing.
 
@@ -49,11 +49,13 @@ Actual Android 9 emulator screenshots, not mockups. [Screenshot provenance and a
 - **Bookmarks** — local storage, ordering, HTML import and export.
 - **Personalization** — Work, Game and Lite modes, settings search, configurable widgets.
 
-- **Updates** — GitHub release checks, a dialog with download size and release notes, and standard Android installation confirmation. Upgrade manually once from alpha.5.
+- **Updates** — GitHub release checks, a dialog with download size and release notes, and standard Android installation confirmation. From alpha.7, GeckoView supports compact updates. Upgrading to alpha.7 requires a one-time full download; Lite keeps using its small APK.
+
+The measured signed ARM64 patch was 209 KB instead of 106.5 MB (99.8% less transfer). A synthetic compact upgrade preserving data was separately verified on an Android 9 x86 emulator. Physical ARM64 installation and in-app GitHub patch transport remain unverified.
 
 ## Verification
 
-Debug APKs, Android 8.0 or later. SHA-256 digests are recorded in the [release notes](https://github.com/woparh/wbs-browser/releases/tag/v0.1.0-alpha.6). The basic model suite passed 49 checks. Device smoke tests on Android 9 included both editions installed together using the GeckoView x86 QA build, real local-page rendering, and Lite tab-switch/draft, external-link confirmation and toolbar hide/restore scenarios. Physical ARM64 devices and all sites have not been independently certified.
+Debug APKs, Android 8.0 or later. SHA-256 digests are recorded in the [release notes](https://github.com/woparh/wbs-browser/releases/tag/v0.1.0-alpha.7). The basic model suite passed 49 checks. Device smoke tests on Android 9 included both editions installed together using the GeckoView x86 QA build, real local-page rendering, and Lite tab-switch/draft, external-link confirmation and toolbar hide/restore scenarios. Physical ARM64 devices and all sites have not been independently certified.
 
 <details>
 <summary>Functional QA screenshots</summary>
