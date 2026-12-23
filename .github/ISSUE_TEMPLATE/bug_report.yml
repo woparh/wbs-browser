@@ -1,0 +1,37 @@
+name: Ошибка / Bug report
+description: Report a reproducible browser issue / Сообщить о воспроизводимой ошибке
+body:
+  - type: dropdown
+    id: edition
+    attributes:
+      label: Edition / Редакция
+      options: [Lite (Chromium), GeckoView, Windows, Not sure / Не знаю]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: WBS Browser version / Версия
+      placeholder: 0.1.0-alpha.5
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Device and OS / Устройство и версия ОС
+      placeholder: Android 14
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to reproduce / Как повторить
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Expected and actual result / Ожидание и результат
+      description: Never attach passwords, tokens, private URLs or personal data. Не прикладывайте пароли, токены и личные данные.
+    validations:
+      required: true
