@@ -2,7 +2,7 @@ import copy
 import hashlib
 import json
 import unittest
-from publish_android_manifest import validate, validate_delta, decode, PACKAGE, ENDINGS, REPO
+from publish_android_manifest import validate, validate_delta, validate_chunks, CHUNK_BYTES, decode, PACKAGE, ENDINGS, REPO
 
 BASE = {'schema': 1, 'editions': {edition: {
     'packageId': package, 'versionCode': 5,
@@ -99,6 +99,45 @@ class DeltaManifestTest(unittest.TestCase):
         for a in r['assets']:
             a['name']=a['name'].replace('0.1.0-alpha.6','0.1.1'); a['browser_download_url']=a['browser_download_url'].replace('0.1.0-alpha.6','0.1.1')
         self.assertEqual(validate(m,r,BASE),m)
+
+
+class ChunkManifestTest(unittest.TestCase):
+    def data(self, with_delta=False):
+        if with_delta:
+            ds,m,r=DeltaManifestTest().delta_fixture();d=ds['deltas'][0]
+        else:
+            m,r=fixture();d=None
+        s={'schema':1,'blockSize':CHUNK_BYTES,'assets':[{'url':v['apkUrl'],'sizeBytes':v['sizeBytes'],'sha256':v['sha256'],'blocks':'a'*64} for v in m['editions'].values()]}
+        if d:s['assets'].append({'url':d['patchUrl'],'sizeBytes':d['patchSizeBytes'],'sha256':d['patchSha256'],'blocks':'c'*64})
+        return s,m,r,d
+    def seal(self,s,r):
+        raw=json.dumps(s).encode();r['assets'].append({'name':'android-chunks.json','state':'uploaded','browser_download_url':f"https://github.com/{REPO}/releases/download/{r['tag_name']}/android-chunks.json",'size':len(raw),'digest':'sha256:'+hashlib.sha256(raw).hexdigest()});return raw
+    def test_valid_whole(self):
+        s,m,r,d=self.data();self.assertEqual(validate_chunks(self.seal(s,r),m,r,d),s)
+    def test_valid_patch(self):
+        s,m,r,d=self.data(True);self.assertEqual(validate_chunks(self.seal(s,r),m,r,d),s)
+    def test_short_final_block(self):
+        s,m,r,d=self.data();n=CHUNK_BYTES+1;m['editions']['lite']['sizeBytes']=n;r['assets'][0]['size']=n;s['assets'][0]['sizeBytes']=n;s['assets'][0]['blocks']='a'*128;self.assertEqual(validate_chunks(self.seal(s,r),m,r),s)
+    def test_bad_block_encoding(self):
+        for b in ('a'*63,'a'*65,'a'*128,'A'*64,'z'*64):
+            with self.subTest(b=b):
+                s,m,r,d=self.data();s['assets'][0]['blocks']=b;self.assertRaises(ValueError,validate_chunks,self.seal(s,r),m,r,d)
+    def test_bad_identity(self):
+        for k,v in [('url','https://other.invalid/file'),('sha256','0'*64),('sizeBytes',False),('sizeBytes',12)]:
+            with self.subTest(k=k):
+                s,m,r,d=self.data();s['assets'][0][k]=v;self.assertRaises(ValueError,validate_chunks,self.seal(s,r),m,r,d)
+    def test_duplicate_asset(self):
+        s,m,r,d=self.data();s['assets'][1]=copy.deepcopy(s['assets'][0]);self.assertRaises(ValueError,validate_chunks,self.seal(s,r),m,r,d)
+    def test_missing_patch_map(self):
+        s,m,r,d=self.data(True);s['assets'].pop();self.assertRaises(ValueError,validate_chunks,self.seal(s,r),m,r,d)
+    def test_injected_asset(self):
+        s,m,r,d=self.data();s['assets'].append(copy.deepcopy(s['assets'][0]));self.assertRaises(ValueError,validate_chunks,self.seal(s,r),m,r,d)
+    def test_metadata_digest(self):
+        s,m,r,d=self.data();raw=self.seal(s,r);r['assets'][-1]['digest']='sha256:'+'0'*64;self.assertRaises(ValueError,validate_chunks,raw,m,r,d)
+    def test_wrong_blocksize(self):
+        s,m,r,d=self.data();s['blockSize']=2*CHUNK_BYTES;self.assertRaises(ValueError,validate_chunks,self.seal(s,r),m,r,d)
+    def test_asset_digest_disagree(self):
+        s,m,r,d=self.data();r['assets'][0]['digest']='sha256:'+'0'*64;self.assertRaises(ValueError,validate_chunks,self.seal(s,r),m,r,d)
 
 
 if __name__ == '__main__':
