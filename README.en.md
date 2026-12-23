@@ -1,0 +1,84 @@
+<div align="center">
+
+# WBS Browser
+
+**Your internet. Your space.**
+
+A WopBlockStudio browser with an original Liquid Glass interface.<br>
+Two Android editions · Windows under development.
+
+![Status](https://img.shields.io/badge/Status-Private%20alpha-8b78ff?style=flat-square)
+![Android](https://img.shields.io/badge/Android-8.0%2B-3ddc84?style=flat-square)
+![Windows](https://img.shields.io/badge/Windows-In%20development-64748b?style=flat-square)
+
+[Русский](README.md) · **English** · [Releases](https://github.com/woparh/wbs-browser/releases) · [License](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+
+</div>
+
+---
+
+## Downloads
+
+**Current private test release:** [0.1.0-alpha.5](https://github.com/woparh/wbs-browser/releases/tag/v0.1.0-alpha.5).
+
+| Edition | Rendering engine | APK | Download |
+| --- | --- | ---: | --- |
+| Lite | Android system WebView (Chromium) | 1.27 MiB | [Lite APK](https://github.com/woparh/wbs-browser/releases/download/v0.1.0-alpha.5/WBS-Browser-Android-0.1.0-alpha.5-Lite.apk) |
+| GeckoView | Mozilla GeckoView, bundled (ARM64) | 101.52 MiB | [GeckoView APK](https://github.com/woparh/wbs-browser/releases/download/v0.1.0-alpha.5/WBS-Browser-Android-0.1.0-alpha.5-GeckoView-arm64.apk) |
+
+Both apps are displayed as **WBS Browser** and have separate application IDs. They share the interface but rendering capabilities may differ. Choose Lite for a small download, or GeckoView for an embedded rendering engine. This repository and its release assets are private.
+
+## Interface
+
+<p align="center">
+  <img src="docs/screenshots/home.png" width="216" alt="WBS Browser home screen"> &nbsp;
+  <img src="docs/screenshots/menu.png" width="216" alt="Glass menu"> &nbsp;
+  <img src="docs/screenshots/fullscreen.png" width="216" alt="Fullscreen with hidden toolbar">
+</p>
+
+<div align="center">Home · Liquid Glass menu · Fullscreen</div>
+
+Actual Android 9 emulator screenshots, not mockups. [Screenshot provenance and additional QA captures](docs/screenshots/README.md).
+
+## Current alpha features
+
+- **Liquid Glass** — translucent surfaces, gradients, selectable visual shapes, palettes, wallpapers and interface fonts.
+- **Speed Dial** — customizable website shortcuts, adding, moving and removing tiles; WBS shortcut stays fixed.
+- **Tabs** — adjacent tabs, searchable card overview, pinning and reopening a recently closed tab.
+- **Navigation** — compact toolbar, fullscreen, optional auto-hide and a native reveal control.
+- **Bookmarks** — local storage, ordering, HTML import and export.
+- **Personalization** — Work, Game and Lite modes, settings search, configurable widgets.
+
+## Verification
+
+Debug APKs, Android 8.0 or later. SHA-256 digests are recorded in the [release notes](https://github.com/woparh/wbs-browser/releases/tag/v0.1.0-alpha.5). The basic model suite passed 49 checks. Device smoke tests on Android 9 included both editions installed together using the GeckoView x86 QA build, real local-page rendering, and Lite tab-switch/draft, external-link confirmation and toolbar hide/restore scenarios. Physical ARM64 devices and all sites have not been independently certified.
+
+<details>
+<summary>Functional QA screenshots</summary>
+
+<p align="center">
+  <img src="docs/screenshots/tabs-qa.png" width="216" alt="Two adjacent tabs on a synthetic test page">
+  <img src="docs/screenshots/geckoview-qa.png" width="216" alt="Local GeckoView rendering test">
+</p>
+
+The pages are synthetic local test fixtures, not production websites. See the [screenshot notes](docs/screenshots/README.md) for precise versions.
+
+</details>
+
+## Installation
+
+1. Open the **Releases** section and choose an edition.
+2. Verify its version and SHA-256.
+3. Install on a compatible Android device. Android may request permission to install from the selected source. Keep a backup of important data.
+
+This is a private alpha, not a public stable release. Account synchronization and the Windows application are still under development. The interface's documentation is available in English and Russian; full app UI localization is not yet a release claim.
+
+## Windows
+
+The desktop browser is being developed separately. The Windows installer and source will be added after verification and owner approval.
+
+## Project
+
+**WopBlockStudio** · [Website](https://wopblockstudio.ru/) · [YouTube](https://www.youtube.com/@woparh) · [Telegram](https://t.me/woparh_official)
+
+© 2026 WopBlockStudio / Andrey Khrapov (Woparh). Original materials are protected; third-party components retain their own licenses.
