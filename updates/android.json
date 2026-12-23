@@ -3,32 +3,34 @@
   "editions": {
     "lite": {
       "packageId": "ru.wopblockstudio.nextandroid.lite",
-      "versionCode": 19,
-      "versionName": "0.1.12-lite",
-      "apkUrl": "https://github.com/woparh/wbs-browser/releases/download/v0.1.12/WBS-Browser-Android-0.1.12-Lite.apk",
-      "sizeBytes": 1694740,
-      "sha256": "8f24b7eb0c7f69f43adffe67a9477497746848d8ab98c607d55363a64f6da568",
+      "versionCode": 20,
+      "versionName": "0.1.13-lite",
+      "apkUrl": "https://github.com/woparh/wbs-browser/releases/download/v0.1.13/WBS-Browser-Android-0.1.13-Lite.apk",
+      "sizeBytes": 1716020,
+      "sha256": "dea6d37a9fd40b6bdcf6009a55329037bca8a6c05e2007412f94ccf9099e1666",
       "changes": [
-        "Русский и английский интерфейс; язык выбирается при первом запуске и в настройках. | EN: Russian and English interface, selectable on first launch and in Settings.",
-        "Документы получили фирменные кнопки, выбор языка и возврат в настройки. | EN: Legal documents have branded buttons, a language switch and return to Settings.",
-        "Автоскрытие панели работает при вертикальных жестах и в прокручиваемых областях сайтов. | EN: Toolbar auto-hide supports vertical gestures, including nested page scrolling.",
-        "Новая анимированная загрузка в обеих редакциях, с учётом режима экономии ресурсов. | EN: New loading animation in both editions, with reduced effects in resource-saving mode.",
-        "В GeckoView фон загрузки может показывать предыдущую обычную страницу через стеклянную линзу. | EN: GeckoView can show the previous regular page as the loading background through a glass lens."
+        "Видео может открываться на весь экран без адресной строки и меню. | EN: Fullscreen video hides the browser toolbar and address bar.",
+        "WBS Guards блокирует известные рекламные и отслеживающие запросы; настройка отключается. | EN: WBS Guards blocks known advertising and tracking requests and can be disabled.",
+        "Медиаплеер управляет поддерживаемым воспроизведением в открытых вкладках. | EN: The media player controls supported playback in open tabs.",
+        "Фоновое воспроизведение и мини-окно доступны при поддержке сайтом и Android. | EN: Background playback and picture-in-picture depend on site and Android support.",
+        "Панели используют независимые оттенки текущего сайта. | EN: The two toolbar plates use independent colors from the current site.",
+        "Описание обновления отображается на языке интерфейса. | EN: Update notes follow the interface language."
       ]
     },
     "gecko": {
       "packageId": "ru.wopblockstudio.nextandroid",
-      "versionCode": 19,
-      "versionName": "0.1.12",
-      "apkUrl": "https://github.com/woparh/wbs-browser/releases/download/v0.1.12/WBS-Browser-Android-0.1.12-GeckoView-arm64.apk",
-      "sizeBytes": 105377481,
-      "sha256": "53d5b32350347929caeb90b8e95a2f9fafdc9576edf5d8ffe66164fba1a24160",
+      "versionCode": 20,
+      "versionName": "0.1.13",
+      "apkUrl": "https://github.com/woparh/wbs-browser/releases/download/v0.1.13/WBS-Browser-Android-0.1.13-GeckoView-arm64.apk",
+      "sizeBytes": 105393865,
+      "sha256": "dc11a60c354244bd8e8b3ed0fe8672a513ba4224691544cc42f8160c4b1595e6",
       "changes": [
-        "Русский и английский интерфейс; язык выбирается при первом запуске и в настройках. | EN: Russian and English interface, selectable on first launch and in Settings.",
-        "Документы получили фирменные кнопки, выбор языка и возврат в настройки. | EN: Legal documents have branded buttons, a language switch and return to Settings.",
-        "Автоскрытие панели работает при вертикальных жестах и в прокручиваемых областях сайтов. | EN: Toolbar auto-hide supports vertical gestures, including nested page scrolling.",
-        "Новая анимированная загрузка в обеих редакциях, с учётом режима экономии ресурсов. | EN: New loading animation in both editions, with reduced effects in resource-saving mode.",
-        "В GeckoView фон загрузки может показывать предыдущую обычную страницу через стеклянную линзу. | EN: GeckoView can show the previous regular page as the loading background through a glass lens."
+        "Видео может открываться на весь экран без адресной строки и меню. | EN: Fullscreen video hides the browser toolbar and address bar.",
+        "WBS Guards блокирует известные рекламные и отслеживающие запросы; настройка отключается. | EN: WBS Guards blocks known advertising and tracking requests and can be disabled.",
+        "Медиаплеер управляет поддерживаемым воспроизведением в открытых вкладках. | EN: The media player controls supported playback in open tabs.",
+        "Фоновое воспроизведение и мини-окно доступны при поддержке сайтом и Android. | EN: Background playback and picture-in-picture depend on site and Android support.",
+        "Панели используют независимые оттенки текущего сайта. | EN: The two toolbar plates use independent colors from the current site.",
+        "Описание обновления отображается на языке интерфейса. | EN: Update notes follow the interface language."
       ]
     }
   }
