@@ -19,12 +19,12 @@ Two Android editions · Windows under development.
 
 ## Downloads
 
-**Current public test release:** [0.1.0-alpha.5](https://github.com/woparh/wbs-browser/releases/tag/v0.1.0-alpha.5).
+**Current public test release:** [0.1.0-alpha.6](https://github.com/woparh/wbs-browser/releases/tag/v0.1.0-alpha.6).
 
 | Edition | Rendering engine | APK | Download |
 | --- | --- | ---: | --- |
-| Lite | Android system WebView (Chromium) | 1.27 MiB | [Lite APK](https://github.com/woparh/wbs-browser/releases/download/v0.1.0-alpha.5/WBS-Browser-Android-0.1.0-alpha.5-Lite.apk) |
-| GeckoView | Mozilla GeckoView, bundled (ARM64) | 101.52 MiB | [GeckoView APK](https://github.com/woparh/wbs-browser/releases/download/v0.1.0-alpha.5/WBS-Browser-Android-0.1.0-alpha.5-GeckoView-arm64.apk) |
+| Lite | Android system WebView (Chromium) | 1.31 MiB | [Lite APK](https://github.com/woparh/wbs-browser/releases/download/v0.1.0-alpha.6/WBS-Browser-Android-0.1.0-alpha.6-Lite.apk) |
+| GeckoView | Mozilla GeckoView, bundled (ARM64) | 101.56 MiB | [GeckoView APK](https://github.com/woparh/wbs-browser/releases/download/v0.1.0-alpha.6/WBS-Browser-Android-0.1.0-alpha.6-GeckoView-arm64.apk) |
 
 Both apps are displayed as **WBS Browser** and have separate application IDs. They share the interface but rendering capabilities may differ. Choose Lite for a small download, or GeckoView for an embedded rendering engine. The builds are available for public alpha testing.
 
@@ -49,9 +49,11 @@ Actual Android 9 emulator screenshots, not mockups. [Screenshot provenance and a
 - **Bookmarks** — local storage, ordering, HTML import and export.
 - **Personalization** — Work, Game and Lite modes, settings search, configurable widgets.
 
+- **Updates** — GitHub release checks, a dialog with download size and release notes, and standard Android installation confirmation. Upgrade manually once from alpha.5.
+
 ## Verification
 
-Debug APKs, Android 8.0 or later. SHA-256 digests are recorded in the [release notes](https://github.com/woparh/wbs-browser/releases/tag/v0.1.0-alpha.5). The basic model suite passed 49 checks. Device smoke tests on Android 9 included both editions installed together using the GeckoView x86 QA build, real local-page rendering, and Lite tab-switch/draft, external-link confirmation and toolbar hide/restore scenarios. Physical ARM64 devices and all sites have not been independently certified.
+Debug APKs, Android 8.0 or later. SHA-256 digests are recorded in the [release notes](https://github.com/woparh/wbs-browser/releases/tag/v0.1.0-alpha.6). The basic model suite passed 49 checks. Device smoke tests on Android 9 included both editions installed together using the GeckoView x86 QA build, real local-page rendering, and Lite tab-switch/draft, external-link confirmation and toolbar hide/restore scenarios. Physical ARM64 devices and all sites have not been independently certified.
 
 <details>
 <summary>Functional QA screenshots</summary>
