@@ -3,28 +3,28 @@
   "editions": {
     "lite": {
       "packageId": "ru.wopblockstudio.nextandroid.lite",
-      "versionCode": 7,
-      "versionName": "0.1.0-alpha.7-lite",
-      "apkUrl": "https://github.com/woparh/wbs-browser/releases/download/v0.1.0-alpha.7/WBS-Browser-Android-0.1.0-alpha.7-Lite.apk",
-      "sizeBytes": 1387862,
-      "sha256": "196879b57c2458d1bab57e8dc36ea458d8a5556e3261ef3ebc4c869e4b08cc55",
+      "versionCode": 8,
+      "versionName": "0.1.1-lite",
+      "apkUrl": "https://github.com/woparh/wbs-browser/releases/download/v0.1.1/WBS-Browser-Android-0.1.1-Lite.apk",
+      "sizeBytes": 1309213,
+      "sha256": "234ee12bec338de7ca078611ba58d397cf59116f725d915555e890866822d0e4",
       "changes": [
-        "Добавлены компактные обновления GeckoView: браузер повторно использует уже установленные части движка.",
-        "Если компактное обновление недоступно или не прошло проверку, браузер предложит полную загрузку и не начнёт её без вашего выбора.",
-        "Улучшено окно обновления и проверка свободного места перед установкой."
+        "Загрузка обновлений разбивается на проверяемые части: при обрыве повторяются только недостающие данные.",
+        "Если часть файла повреждена, браузер автоматически повторно загружает только эту часть в пределах ограниченного трафика.",
+        "Компактное обновление GeckoView сохраняется; установка начинается только после проверки всего файла и подтверждения Android."
       ]
     },
     "gecko": {
       "packageId": "ru.wopblockstudio.nextandroid",
-      "versionCode": 7,
-      "versionName": "0.1.0-alpha.7",
-      "apkUrl": "https://github.com/woparh/wbs-browser/releases/download/v0.1.0-alpha.7/WBS-Browser-Android-0.1.0-alpha.7-GeckoView-arm64.apk",
-      "sizeBytes": 106508949,
-      "sha256": "a170e7cd7ac46513b1e4bbe6e0bf5642d086946a157624e844603a8a032b9f82",
+      "versionCode": 8,
+      "versionName": "0.1.1",
+      "apkUrl": "https://github.com/woparh/wbs-browser/releases/download/v0.1.1/WBS-Browser-Android-0.1.1-GeckoView-arm64.apk",
+      "sizeBytes": 106431750,
+      "sha256": "d627478eaaaa0f8e4c13f2a0d82eb27f254e19cd3d42928153d458659573758a",
       "changes": [
-        "Добавлены компактные обновления GeckoView: браузер повторно использует уже установленные части движка.",
-        "Если компактное обновление недоступно или не прошло проверку, браузер предложит полную загрузку и не начнёт её без вашего выбора.",
-        "Улучшено окно обновления и проверка свободного места перед установкой."
+        "Загрузка обновлений разбивается на проверяемые части: при обрыве повторяются только недостающие данные.",
+        "Если часть файла повреждена, браузер автоматически повторно загружает только эту часть в пределах ограниченного трафика.",
+        "Компактное обновление GeckoView сохраняется; установка начинается только после проверки всего файла и подтверждения Android."
       ]
     }
   }
