@@ -81,7 +81,7 @@ DELTA_FIELDS = {"packageId", "fromVersionCode", "fromSizeBytes", "fromSha256", "
 
 
 def validate_delta(sidecar_bytes, candidate, release, current):
-    """One direct delta from the current public feed; no unverified historical bases."""
+    """Require the current public base; permit the verified 0.1.15 private canary only for this release."""
     import hashlib
     tag = release["tag_name"]
     assets = {asset["name"]: asset for asset in release["assets"]}
@@ -91,25 +91,36 @@ def validate_delta(sidecar_bytes, candidate, release, current):
     require(metadata.get("digest") == "sha256:" + hashlib.sha256(sidecar_bytes).hexdigest(), "delta metadata digest mismatch")
     sidecar = decode(sidecar_bytes)
     require(isinstance(sidecar, dict) and set(sidecar) == {"schema", "deltas"} and type(sidecar["schema"]) is int and sidecar["schema"] == 1, "delta schema")
-    require(isinstance(sidecar["deltas"], list) and len(sidecar["deltas"]) == 1, "expected one direct delta")
-    d = sidecar["deltas"][0]
-    require(isinstance(d, dict) and set(d) == DELTA_FIELDS, "delta fields")
     old, new = current["editions"]["gecko"], candidate["editions"]["gecko"]
-    require(d["packageId"] == PACKAGE["gecko"], "delta package")
-    for key, expected in (("fromVersionCode", old["versionCode"]), ("fromSizeBytes", old["sizeBytes"]), ("toVersionCode", new["versionCode"]), ("toSizeBytes", new["sizeBytes"])):
-        require(type(d[key]) is int and d[key] == expected, "delta version or size mismatch")
-    require(d["fromVersionCode"] < d["toVersionCode"], "delta rollback")
-    require(d["fromSha256"] == old["sha256"] and d["toSha256"] == new["sha256"], "delta base or target digest mismatch")
-    require(type(d["patchSizeBytes"]) is int and 101 <= d["patchSizeBytes"] and d["patchSizeBytes"] * 5 <= new["sizeBytes"] * 4, "delta savings")
-    require(isinstance(d["patchSha256"], str) and DIGEST.fullmatch(d["patchSha256"]), "delta digest")
-    name = f"WBS-Browser-Android-{tag[1:]}-GeckoView-from-{old['versionCode']}.wbsdlt"
-    url = f"https://github.com/{REPO}/releases/download/{tag}/{name}"
-    require({n for n in assets if n.endswith(".wbsdlt")} == {name}, "unexpected patch asset")
-    a = assets.get(name, {})
-    require(d["patchUrl"] == url and a.get("browser_download_url") == url and a.get("state") == "uploaded", "delta asset URL missing")
-    require(a.get("size") == d["patchSizeBytes"] and a.get("digest") == "sha256:" + d["patchSha256"], "delta asset digest or size mismatch")
-    return d
-
+    bases = {old["versionCode"]: (old["sizeBytes"], old["sha256"])}
+    # Exact signed APK installed on the owner's Realme during the pre-release test.
+    # This additional base cannot be supplied by arbitrary future release metadata.
+    if tag == "v0.1.15" and old["versionCode"] == 21 and new["versionCode"] == 23 and new["sha256"] == "78ec0ea14da36969b9cfc68530e07cf525de774dce014667123f2d9a98b12418":
+        bases[22] = (105414345, "e7b791748e165c7e6d6addac2d036d2dd151a0c2415a5ab32984795bd25bd41c")
+    require(isinstance(sidecar["deltas"], list) and 1 <= len(sidecar["deltas"]) <= len(bases), "unexpected number of direct deltas")
+    seen, patch_names = set(), set()
+    for d in sidecar["deltas"]:
+        require(isinstance(d, dict) and set(d) == DELTA_FIELDS, "delta fields")
+        require(d["packageId"] == PACKAGE["gecko"], "delta package")
+        fv = d["fromVersionCode"]
+        require(type(fv) is int and fv in bases and fv not in seen, "unverified or duplicate delta base")
+        seen.add(fv)
+        size, digest = bases[fv]
+        for key, expected in (("fromVersionCode", fv), ("fromSizeBytes", size), ("toVersionCode", new["versionCode"]), ("toSizeBytes", new["sizeBytes"])):
+            require(type(d[key]) is int and d[key] == expected, "delta version or size mismatch")
+        require(fv < d["toVersionCode"], "delta rollback")
+        require(d["fromSha256"] == digest and d["toSha256"] == new["sha256"], "delta base or target digest mismatch")
+        require(type(d["patchSizeBytes"]) is int and 101 <= d["patchSizeBytes"] and d["patchSizeBytes"] * 5 <= new["sizeBytes"] * 4, "delta savings")
+        require(isinstance(d["patchSha256"], str) and DIGEST.fullmatch(d["patchSha256"]), "delta digest")
+        name = f"WBS-Browser-Android-{tag[1:]}-GeckoView-from-{fv}.wbsdlt"
+        patch_names.add(name)
+        url = f"https://github.com/{REPO}/releases/download/{tag}/{name}"
+        a = assets.get(name, {})
+        require(d["patchUrl"] == url and a.get("browser_download_url") == url and a.get("state") == "uploaded", "delta asset URL missing")
+        require(a.get("size") == d["patchSizeBytes"] and a.get("digest") == "sha256:" + d["patchSha256"], "delta asset digest or size mismatch")
+    require(old["versionCode"] in seen, "current public base missing")
+    require({n for n in assets if n.endswith(".wbsdlt")} == patch_names, "unexpected patch asset")
+    return sidecar["deltas"][0] if len(sidecar["deltas"]) == 1 else sidecar["deltas"]
 
 CHUNK_BYTES = 1024 * 1024
 CHUNK_FIELDS = {"url", "sizeBytes", "sha256", "blocks"}
@@ -129,9 +140,9 @@ def validate_chunks(raw, candidate, release, delta=None):
             type(chunks["schema"]) is int and chunks["schema"] == 1 and
             type(chunks["blockSize"]) is int and chunks["blockSize"] == CHUNK_BYTES, "chunk schema")
     expected = {item["apkUrl"]: (item["sizeBytes"], item["sha256"]) for item in candidate["editions"].values()}
-    if delta:
-        require(delta["patchUrl"] not in expected, "duplicate expected chunk asset")
-        expected[delta["patchUrl"]] = (delta["patchSizeBytes"], delta["patchSha256"])
+    for patch in ([delta] if isinstance(delta, dict) else (delta or [])):
+        require(patch["patchUrl"] not in expected, "duplicate expected chunk asset")
+        expected[patch["patchUrl"]] = (patch["patchSizeBytes"], patch["patchSha256"])
     require(isinstance(chunks["assets"], list) and len(chunks["assets"]) == len(expected), "chunk assets count")
     seen = set()
     for item in chunks["assets"]:
