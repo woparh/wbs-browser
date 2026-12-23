@@ -1,10 +1,20 @@
-# WBS Browser — screenshots
+# WBS Browser — screenshots / Скриншоты
 
-Actual screenshots from Android 9 emulator, 720×1440. No mockups.
+Real Android emulator captures (720×1440), not mockups. These images represent earlier tested builds; the current release is [0.1.15](https://github.com/woparh/wbs-browser/releases/tag/v0.1.15). The final build has not yet been captured as a complete screenshot set.
 
-- `home.png`: final alpha.5 native Home; both Lite and GeckoView QA captures were pixel-identical (SHA-256 `374938ed499edfde887b520c0acd653b3ba37000e7d58325184020fb7ea03979`).
-- `fullscreen.png`, `menu.png`: actual alpha.5 GeckoView UI during regression before edition label unification, no fabricated UI.
-- `tabs-qa.png`: actual Lite adjacent-tab test from pre-branding alpha.5; local synthetic test page, no personal data.
-- `geckoview-qa.png`: actual GeckoView x86 QA page rendered after the final shared-shell build; local synthetic fixture (its title includes Lite for historical QA reasons).
+Актуальный выпуск для тестирования — 0.1.15. Здесь реальные снимки более ранних проверенных сборок, не макеты.
 
-Physical ARM64 devices still require verification. Windows screenshots will be added after a verified desktop build.
+| Screenshot | Verified capture |
+| --- | --- |
+| [Home / Главная](home-0.1.10-lite.png) | Lite 0.1.10, Android emulator, light theme, weather selector, Speed Dial and clock |
+| [Settings / Настройки](settings-en-0.1.12-lite.png) | Lite 0.1.12, Android emulator, English settings categories |
+| [Language / Язык](language-ru-0.1.12-lite.png) | Lite 0.1.12, Android emulator, interface language and font options |
+
+## Historical QA captures / Архив
+
+- `home.png`: alpha.5 native Home; Lite and GeckoView QA captures pixel-identical (SHA-256 `374938ed499edfde887b520c0acd653b3ba37000e7d58325184020fb7ea03979`).
+- `fullscreen.png`, `menu.png`: alpha.5 GeckoView UI.
+- `tabs-qa.png`: Lite adjacent-tab test, synthetic local page.
+- `geckoview-qa.png`: GeckoView x86 local QA fixture.
+
+Windows development screenshots are not included. No personal account data is displayed.
