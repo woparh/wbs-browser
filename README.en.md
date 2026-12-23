@@ -4,95 +4,62 @@
 
 **Your internet. Your space.**
 
-A WopBlockStudio browser with an original Liquid Glass interface.<br>
-Two Android editions · Windows under development.
+A WopBlockStudio browser with an original Liquid Glass interface. Two Android editions are available; Windows is being developed separately.
 
-![Status](https://img.shields.io/badge/Status-Public%20alpha-8b78ff?style=flat-square)
-![Android](https://img.shields.io/badge/Android-8.0%2B-3ddc84?style=flat-square)
-![Windows](https://img.shields.io/badge/Windows-In%20development-64748b?style=flat-square)
+![Android](https://img.shields.io/badge/Android-8.0%2B-3ddc84?style=flat-square) ![Status](https://img.shields.io/badge/Status-Public%20alpha-8b78ff?style=flat-square) ![Windows](https://img.shields.io/badge/Windows-In%20development-64748b?style=flat-square)
 
 [Русский](README.md) · **English** · [Releases](https://github.com/woparh/wbs-browser/releases) · [License](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
 </div>
 
----
-
-> [!WARNING]
-> **Before installing.** WBS Browser is a public test build. Google developer verification has not yet been completed, so Google Play Protect may warn about or block installation. Download APKs only from official GitHub Releases and verify SHA-256. Keep system protection enabled. If installation is blocked, [report an issue](https://github.com/woparh/wbs-browser/issues/new/choose).
-
 ## Downloads
 
-**Current public test release:** [0.1.3](https://github.com/woparh/wbs-browser/releases/tag/v0.1.3).
+The current public test release is [0.1.11](https://github.com/woparh/wbs-browser/releases/tag/v0.1.11).
 
-| Edition | Rendering engine | APK | Download |
+| Edition | Rendering engine | APK size | Download |
 | --- | --- | ---: | --- |
-| Lite | Android system WebView (Chromium) | 1.23 MiB | [Lite APK](https://github.com/woparh/wbs-browser/releases/download/v0.1.3/WBS-Browser-Android-0.1.3-Lite.apk) |
-| GeckoView | Mozilla GeckoView, bundled (ARM64) | 100.12 MiB | [GeckoView APK](https://github.com/woparh/wbs-browser/releases/download/v0.1.3/WBS-Browser-Android-0.1.3-GeckoView-arm64.apk) |
+| Lite | Android system WebView | 1.66 MB | [Lite APK](https://github.com/woparh/wbs-browser/releases/download/v0.1.11/WBS-Browser-Android-0.1.11-Lite.apk) |
+| GeckoView | Bundled Mozilla engine, ARM64 | 105.34 MB | [GeckoView APK](https://github.com/woparh/wbs-browser/releases/download/v0.1.11/WBS-Browser-Android-0.1.11-GeckoView-arm64.apk) |
 
-Both apps are displayed as **WBS Browser** and have separate application IDs. They share the interface but rendering capabilities may differ. Choose Lite for a small download, or GeckoView for an embedded rendering engine. The builds are available for public alpha testing.
+Both editions are named WBS Browser and share an interface, but use separate application IDs and different engines. GeckoView can update from 0.1.10 using a 2.46 MB patch when the installed base matches.
+
+> [!WARNING]
+> This is a test release, not a stable version. Google developer verification has not been completed, so Play Protect may warn about or block installation. Download APKs only from official releases, verify SHA-256 and keep system protection enabled.
 
 ## Interface
 
 <p align="center">
   <img src="docs/screenshots/home.png" width="216" alt="WBS Browser home screen"> &nbsp;
-  <img src="docs/screenshots/menu.png" width="216" alt="Glass menu"> &nbsp;
-  <img src="docs/screenshots/fullscreen.png" width="216" alt="Fullscreen with hidden toolbar">
+  <img src="docs/screenshots/menu.png" width="216" alt="WBS Browser menu"> &nbsp;
+  <img src="docs/screenshots/fullscreen.png" width="216" alt="WBS Browser fullscreen">
 </p>
 
-<div align="center">Home · Liquid Glass menu · Fullscreen</div>
+Actual screenshots of an earlier Android alpha, not mockups. The current design has changed. [Screenshot details](docs/screenshots/README.md).
 
-Actual earlier-alpha Android 9 emulator screenshots, not mockups; current styling has changed. [Screenshot provenance and additional QA captures](docs/screenshots/README.md).
+## Features
 
-## Current alpha features
+- **Personalization.** Liquid Glass, themes, palettes, wallpapers, visual shapes, fonts, clocks, weather and configurable touch effects. Lite mode reduces visual effects to conserve resources.
+- **Speed Dial.** Add, move and remove shortcuts, choose the preferred number of tiles per row and use an adaptive layout on phones and tablets.
+- **Navigation.** Compact top or bottom toolbar, auto-hide, fullscreen, website icon and hostname in the address bar; editing reveals the complete URL. Suggestions use local bookmarks, history and Speed Dial.
+- **Tabs.** Thumbnails, search, pinning, closing and optional restoration of ordinary tab addresses. Preserving unsaved forms is not guaranteed.
+- **Bookmarks.** Folders, local saves, HTML import/export, WBS pairing and separate opt-in cloud synchronization of explicitly saved bookmarks only. History, open tabs, passwords and cache are not uploaded.
+- **Account.** Link a device through the official website, see the linked nickname and avatar, and open the official profile.
+- **Tools and documents.** History, downloads, page actions, Android autofill, default-browser settings and bundled legal documents.
+- **Sounds.** Seven separately configurable interface cues, disabled by default. Android silent mode and Do Not Disturb are respected.
+- **Updates.** Foreground GitHub checks, compact updates from a matching base, hash and signature validation, and Android installation confirmation. Missing or damaged download blocks may be retried.
 
-- **Liquid Glass** — translucent surfaces, gradients, selectable visual shapes, palettes, wallpapers and interface fonts.
-- **Speed Dial** — customizable website shortcuts, adding, moving and removing tiles; WBS shortcut stays fixed.
-- **Tabs** — compact fullscreen searchable cards with real thumbnails and an overflow menu, swipe-to-close, pinning, undo, and optional restoration of ordinary tab addresses across restarts and upgrades (not form contents).
-- **Navigation** — compact toolbar, fullscreen, optional auto-hide and a native reveal control.
-- **Bookmarks** — local storage, ordering, HTML import and export.
-- **Personalization** — palettes, wallpaper gallery, adjustable opacity, a snow switch, shapes, fonts, Work/Game/Lite modes, settings search and widgets.
-- **History and privacy** — searchable, clearable history; confirmed cookie and cache clearing. Private browsing is not implemented yet.
+## Verification and limitations
 
-- **Updates** — GitHub release checks, a dialog with download size and release notes, and standard Android installation confirmation. GeckoView supports compact updates from alpha.7. Starting with 0.1.1, the downloader preserves valid blocks and retries only missing or corrupt parts. First-time APK downloads from an external browser remain outside WBS control.
+Both editions build successfully, with no Android Lint errors. The test emulator confirmed that a preliminary Lite 0.1.11 update preserves ten synthetic tabs and shows a compact hostname. The final signed APKs and exact GeckoView update reconstruction were verified. Live suggestions, GeckoView site icons, the automatic update dialog and the paired profile still need real-device acceptance.
 
-The signed ARM64 patch from 0.1.2 to 0.1.3 is 1.95 MB rather than 104.99 MB (98.15% less transfer). Installation of alpha.7 on physical Android 14 ARM64 was confirmed after repairing corrupted blocks. Physical 0.1.3 acceptance is pending.
+Physical compatibility across all phones, tablets and websites has not been established. Cross-device bookmark synchronization with the future Windows edition requires separate acceptance testing.
 
-## Verification
+## Installation and help
 
-Non-debuggable release APKs, Android 8.0 or later. SHA-256 digests are recorded in the [release notes](https://github.com/woparh/wbs-browser/releases/tag/v0.1.3). Both editions passed Android Lint, 127 repeated JVM checks, independent verification of signatures, 105 block hashes, architecture and exact patch reconstruction; menu and tabs were tested on Android 9. Google Play Protect has not confirmed review; compatibility with all devices and sites is not guaranteed.
-
-<details>
-<summary>Functional QA screenshots</summary>
-
-<p align="center">
-  <img src="docs/screenshots/tabs-qa.png" width="216" alt="Two adjacent tabs on a synthetic test page">
-  <img src="docs/screenshots/geckoview-qa.png" width="216" alt="Local GeckoView rendering test">
-</p>
-
-The pages are synthetic local test fixtures, not production websites. See the [screenshot notes](docs/screenshots/README.md) for precise versions.
-
-</details>
-
-## Installation
-
-1. Open the **Releases** section and choose an edition.
-2. Verify its version and SHA-256.
-3. Install on a compatible Android device. Android may request permission to install from the selected source. Keep a backup of important data.
-
-This is a public alpha, not a stable release. Account synchronization, private browsing and the Windows application are still under development. The interface's documentation is available in English and Russian; full app UI localization is not yet a release claim.
-
-## Project documentation
+Choose an edition in [Releases](https://github.com/woparh/wbs-browser/releases), check SHA-256 and install the signed APK through Android. Do not uninstall the existing browser before updating; keep a backup of important data. If something fails, include the app version, edition, device model and Android version when reporting it.
 
 [Privacy](PRIVACY.md) · [Architecture](docs/ARCHITECTURE.md) · [Updates](docs/UPDATES.md) · [Changelog](CHANGELOG.md) · [Report an issue](https://github.com/woparh/wbs-browser/issues/new/choose)
 
-GeckoView installation on a physical Android 14 ARM64 device has been confirmed. Compatibility across other devices is still being verified.
-
-## Windows
-
-The desktop browser is being developed separately. The Windows installer and source will be added after verification and owner approval.
-
 ## Project
 
-**WopBlockStudio** · [Website](https://wopblockstudio.ru/) · [YouTube](https://www.youtube.com/@woparh) · [Telegram](https://t.me/woparh_official)
-
-© 2026 WopBlockStudio / Andrey Khrapov (Woparh). Original materials are protected; third-party components retain their own licenses.
+**WopBlockStudio** · [Website](https://wopblockstudio.ru/) · [YouTube](https://www.youtube.com/@woparh) · [Telegram](https://t.me/woparh_official) · [Discord](https://discord.gg/woparh)
