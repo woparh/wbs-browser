@@ -6,7 +6,7 @@
 
 A WopBlockStudio browser with an original Liquid Glass interface. Two Android editions are available; Windows is being developed separately.
 
-![Android](https://img.shields.io/badge/Android-8.0%2B-3ddc84?style=flat-square) ![Status](https://img.shields.io/badge/Release-0.1.15%20%7C%20Public%20alpha-8b78ff?style=flat-square) ![Windows](https://img.shields.io/badge/Windows-In%20development-64748b?style=flat-square)
+![Android](https://img.shields.io/badge/Android-8.0%2B-3ddc84?style=flat-square) ![Status](https://img.shields.io/badge/Release-0.1.16%20%7C%20Public%20alpha-8b78ff?style=flat-square) ![Windows](https://img.shields.io/badge/Windows-In%20development-64748b?style=flat-square)
 
 [Русский](README.md) · **English** · [Releases](https://github.com/woparh/wbs-browser/releases) · [License](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
@@ -14,14 +14,14 @@ A WopBlockStudio browser with an original Liquid Glass interface. Two Android ed
 
 ## Downloads
 
-The current public test release is [0.1.15](https://github.com/woparh/wbs-browser/releases/tag/v0.1.15).
+The current public test release is [0.1.16](https://github.com/woparh/wbs-browser/releases/tag/v0.1.16).
 
 | Edition | Rendering engine | APK size | Download |
 | --- | --- | ---: | --- |
-| Lite | Android system WebView | 1.73 MB | [Lite APK](https://github.com/woparh/wbs-browser/releases/download/v0.1.15/WBS-Browser-Android-0.1.15-Lite.apk) |
-| GeckoView | Bundled Mozilla engine, ARM64 | 105.41 MB | [GeckoView APK](https://github.com/woparh/wbs-browser/releases/download/v0.1.15/WBS-Browser-Android-0.1.15-GeckoView-arm64.apk) |
+| Lite | Android system WebView | 1.73 MB | [Lite APK](https://github.com/woparh/wbs-browser/releases/download/v0.1.16/WBS-Browser-Android-0.1.16-Lite.apk) |
+| GeckoView | Bundled Mozilla engine, ARM64 | 105.41 MB | [GeckoView APK](https://github.com/woparh/wbs-browser/releases/download/v0.1.16/WBS-Browser-Android-0.1.16-GeckoView-arm64.apk) |
 
-Both editions are named WBS Browser and share an interface, but use separate application IDs and different engines. GeckoView can update from public 0.1.14 or the latest matching 0.1.15 test build using a 2.22 MB patch. Download the full APK for a first-time installation.
+Both editions are named WBS Browser and share an interface, but use separate application IDs and different engines. GeckoView can update from the matching public 0.1.15 build using a 2.21 MB patch. Download the full APK for a first-time installation.
 
 > [!WARNING]
 > This is a test release, not a stable version. Google developer verification has not been completed, so Play Protect may warn about or block installation. Download APKs only from official releases, verify SHA-256 and keep system protection enabled.
@@ -34,7 +34,7 @@ Both editions are named WBS Browser and share an interface, but use separate app
   <img src="docs/screenshots/language-ru-0.1.12-lite.png" width="216" alt="WBS Browser language and accessibility (Lite 0.1.12)">
 </p>
 
-Actual Lite screenshots: Home on 0.1.10, Settings and language options on 0.1.12. Captured on an Android emulator, not mockups. These show earlier versions, not the final 0.1.15. [Screenshot details](docs/screenshots/README.md).
+Actual Lite screenshots: Home on 0.1.10, Settings and language options on 0.1.12. Captured on an Android emulator, not mockups. These show earlier versions, not the current 0.1.16. [Screenshot details](docs/screenshots/README.md).
 
 ## Features
 
@@ -42,7 +42,7 @@ Actual Lite screenshots: Home on 0.1.10, Settings and language options on 0.1.12
 - **Loading animation.** GeckoView can display a blurred regular previous page in memory behind the glass lens. Turn it off in Privacy. Lite and private mode use the branded background without a website frame.
 - **Personalization.** Liquid Glass, themes, palettes, wallpapers, visual shapes, fonts, clocks, weather and configurable touch effects. Lite mode reduces visual effects to conserve resources.
 - **Speed Dial.** Add, move and remove shortcuts, choose the preferred number of tiles per row and use an adaptive layout on phones and tablets.
-- **Navigation.** Compact top or bottom toolbar, auto-hide, fullscreen, website icon and hostname in the address bar; editing reveals the complete URL. Suggestions use local bookmarks, history and Speed Dial.
+- **Navigation.** Compact top or bottom toolbar, auto-hide, fullscreen, website icon and hostname in the address bar; editing reveals the complete URL. Suggestions use local bookmarks, history and Speed Dial. A reading option reveals the hidden toolbar only via its handle.
 - **Tabs.** Thumbnails, search, pinning, closing and optional restoration of ordinary tab addresses. Preserving unsaved forms is not guaranteed.
 - **Bookmarks.** Folders, local saves, HTML import/export, WBS pairing and separate opt-in cloud synchronization of explicitly saved bookmarks only. History, open tabs, passwords and cache are not uploaded.
 - **Account.** Link a device through the official website, see the linked nickname and avatar, and open the official profile.
@@ -52,19 +52,23 @@ Actual Lite screenshots: Home on 0.1.10, Settings and language options on 0.1.12
 - **Media player.** Control supported media sessions. Background playback and fullscreen depend on the website and Android. Picture-in-picture is temporarily disabled in 0.1.15 after a real-device playback issue.
 - **Updates.** Foreground GitHub checks, compact updates from a matching base, hash and signature validation, and Android installation confirmation. Missing or damaged download blocks may be retried.
 
-## What's new in 0.1.15
+## What's new in 0.1.16
+
+The toolbar now reacts to deliberate gestures instead of inertial scrolling or automatic layout changes. Enable the reading option in Search and navigation to reveal the hidden toolbar only from its handle.
+
+### Previous release: 0.1.15
 
 Fixed a crash when submitting a Home search, choosing suggestions or opening shortcuts. Reduced unnecessary tab writes and captures and improved navigation error handling. Picture-in-picture is temporarily disabled; the media player and fullscreen video remain available. Local crash diagnostics display technical termination details without sending personal data.
 
 ## Verification and limitations
 
-Both editions were built and signed. GitHub asset checksums, exact GeckoView reconstruction from both compact update packages and the public update feed were verified. Two preliminary 0.1.15 builds were installed on a Realme RMX3630 running Android 14 without clearing app data; no new crashes were observed after the search fix. The final build with picture-in-picture disabled still needs broader device testing. Compatibility with every website, tablet and phone is not guaranteed. Bookmark synchronization with the future Windows edition has not been verified.
+Both 0.1.16 editions were built and signed. GitHub asset checksums, exact GeckoView reconstruction from the 0.1.15 package, update feed and automated gesture tests were verified. Reading gestures still need real-device testing. Two preliminary 0.1.15 builds were installed on a Realme RMX3630 running Android 14 without clearing app data; no new crashes were observed after the search fix. The final build with picture-in-picture disabled still needs broader device testing. Compatibility with every website, tablet and phone is not guaranteed. Bookmark synchronization with the future Windows edition has not been verified.
 
 ## Help test WBS Browser
 
 We're looking for Android testers. Try search, links, tabs, appearance settings, bookmarks, updates and fullscreen video. If you find a problem, include what you tapped, the edition, phone model and Android version. You can attach a screenshot without personal data or copy the local diagnostics from Settings → About.
 
-[Report an issue](https://github.com/woparh/wbs-browser/issues/new/choose) · [Download 0.1.15](https://github.com/woparh/wbs-browser/releases/tag/v0.1.15).
+[Report an issue](https://github.com/woparh/wbs-browser/issues/new/choose) · [Download 0.1.16](https://github.com/woparh/wbs-browser/releases/tag/v0.1.16).
 
 ## Installation and help
 
