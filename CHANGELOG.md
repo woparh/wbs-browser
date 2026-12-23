@@ -1,5 +1,23 @@
 # История версий / Changelog
 
+## 0.1.0-alpha.7 — 23 декабря 2026
+
+- Добавили поддержку компактных обновлений большой версии GeckoView. Патч в проверке занял 209 КБ вместо 106,5 МБ.
+- При недоступности компактной загрузки браузер предлагает полный APK и ждёт отдельного согласия.
+- Обновление проверяет исходный файл, восстановленный APK, подпись и свободное место перед установкой.
+
+Переход с alpha.6 выполняется один раз полным APK; затем совместимые обновления могут быть компактными. Lite по-прежнему скачивает маленький полный APK. Размер будущих патчей зависит от изменений.
+
+### English
+
+- Added compact update support for GeckoView. A measured patch was 209 KB instead of 106.5 MB.
+- Full downloads require a separate confirmation if a compact update is unavailable.
+- The updater verifies the installed base, reconstructed APK, signature and disk space.
+
+Upgrade from alpha.6 once using the full APK; future compatible updates can be compact. Lite continues using its small full APK. Patch size depends on what changes.
+
+---
+
 ## 0.1.0-alpha.6 — 23 декабря 2026
 
 - Добавили окно обновления с размером и понятным описанием изменений.
