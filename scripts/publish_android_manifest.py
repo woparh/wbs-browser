@@ -77,22 +77,63 @@ def validate(candidate, release, current):
     return candidate
 
 
+DELTA_FIELDS = {"packageId", "fromVersionCode", "fromSizeBytes", "fromSha256", "toVersionCode", "toSizeBytes", "toSha256", "patchUrl", "patchSizeBytes", "patchSha256"}
+
+
+def validate_delta(sidecar_bytes, candidate, release, current):
+    """One direct delta from the current public feed; no unverified historical bases."""
+    import hashlib
+    tag = release["tag_name"]
+    assets = {asset["name"]: asset for asset in release["assets"]}
+    metadata = assets.get("android-deltas.json", {})
+    require(metadata.get("state") == "uploaded" and metadata.get("browser_download_url") == f"https://github.com/{REPO}/releases/download/{tag}/android-deltas.json", "delta metadata absent")
+    require(metadata.get("size") == len(sidecar_bytes), "delta metadata size mismatch")
+    require(metadata.get("digest") == "sha256:" + hashlib.sha256(sidecar_bytes).hexdigest(), "delta metadata digest mismatch")
+    sidecar = decode(sidecar_bytes)
+    require(isinstance(sidecar, dict) and set(sidecar) == {"schema", "deltas"} and type(sidecar["schema"]) is int and sidecar["schema"] == 1, "delta schema")
+    require(isinstance(sidecar["deltas"], list) and len(sidecar["deltas"]) == 1, "expected one direct delta")
+    d = sidecar["deltas"][0]
+    require(isinstance(d, dict) and set(d) == DELTA_FIELDS, "delta fields")
+    old, new = current["editions"]["gecko"], candidate["editions"]["gecko"]
+    require(d["packageId"] == PACKAGE["gecko"], "delta package")
+    for key, expected in (("fromVersionCode", old["versionCode"]), ("fromSizeBytes", old["sizeBytes"]), ("toVersionCode", new["versionCode"]), ("toSizeBytes", new["sizeBytes"])):
+        require(type(d[key]) is int and d[key] == expected, "delta version or size mismatch")
+    require(d["fromVersionCode"] < d["toVersionCode"], "delta rollback")
+    require(d["fromSha256"] == old["sha256"] and d["toSha256"] == new["sha256"], "delta base or target digest mismatch")
+    require(type(d["patchSizeBytes"]) is int and 101 <= d["patchSizeBytes"] and d["patchSizeBytes"] * 5 <= new["sizeBytes"] * 4, "delta savings")
+    require(isinstance(d["patchSha256"], str) and DIGEST.fullmatch(d["patchSha256"]), "delta digest")
+    name = f"WBS-Browser-Android-{tag[1:]}-GeckoView-from-{old['versionCode']}.wbsdlt"
+    url = f"https://github.com/{REPO}/releases/download/{tag}/{name}"
+    require({n for n in assets if n.endswith(".wbsdlt")} == {name}, "unexpected patch asset")
+    a = assets.get(name, {})
+    require(d["patchUrl"] == url and a.get("browser_download_url") == url and a.get("state") == "uploaded", "delta asset URL missing")
+    require(a.get("size") == d["patchSizeBytes"] and a.get("digest") == "sha256:" + d["patchSha256"], "delta asset digest or size mismatch")
+    return d
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--manifest", required=True, type=Path)
     p.add_argument("--release", required=True, type=Path)
     p.add_argument("--current-meta", required=True, type=Path)
     p.add_argument("--output", required=True, type=Path)
+    p.add_argument("--delta", type=Path)
     a = p.parse_args()
     candidate = decode(a.manifest.read_bytes())
     release = decode(a.release.read_bytes(), 2_000_000)
     meta = decode(a.current_meta.read_bytes(), 200_000)
     old = decode(base64.b64decode(meta["content"]))
     manifest = validate(candidate, release, old)
-    # Idempotent publication: do not mutate a version already published.
+    has_delta = any(a["name"] == "android-deltas.json" for a in release["assets"])
+    has_patch = any(a["name"].endswith(".wbsdlt") for a in release["assets"])
+    require(has_delta == has_patch == bool(a.delta), "delta sidecar and patch must be supplied together")
+    # Idempotent publication: no writes or historical-base revalidation after the feed advances.
     if old == manifest:
         print("Version already in the feed; no change.")
         return
+    if has_delta:
+        validate_delta(a.delta.read_bytes(), manifest, release, old)
+        print("Delta validated against previous feed and release asset digests.")
     content = json.dumps(manifest, ensure_ascii=False, indent=2) + "\n"
     payload = {"message": "release: update Android manifest for " + release["tag_name"],
                "branch": "main", "sha": meta["sha"], "content": base64.b64encode(content.encode()).decode()}
