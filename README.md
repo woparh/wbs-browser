@@ -19,12 +19,12 @@
 
 ## Скачать
 
-**Текущая публичная тестовая версия:** [0.1.0-alpha.5](https://github.com/woparh/wbs-browser/releases/tag/v0.1.0-alpha.5).
+**Текущая публичная тестовая версия:** [0.1.0-alpha.6](https://github.com/woparh/wbs-browser/releases/tag/v0.1.0-alpha.6).
 
 | Редакция | Движок | APK | Скачать |
 | --- | --- | ---: | --- |
-| Lite | Системный Android WebView (Chromium) | 1,27 МиБ | [Lite APK](https://github.com/woparh/wbs-browser/releases/download/v0.1.0-alpha.5/WBS-Browser-Android-0.1.0-alpha.5-Lite.apk) |
-| GeckoView | Встроенный GeckoView от Mozilla (ARM64) | 101,52 МиБ | [GeckoView APK](https://github.com/woparh/wbs-browser/releases/download/v0.1.0-alpha.5/WBS-Browser-Android-0.1.0-alpha.5-GeckoView-arm64.apk) |
+| Lite | Системный Android WebView (Chromium) | 1,31 МиБ | [Lite APK](https://github.com/woparh/wbs-browser/releases/download/v0.1.0-alpha.6/WBS-Browser-Android-0.1.0-alpha.6-Lite.apk) |
+| GeckoView | Встроенный GeckoView от Mozilla (ARM64) | 101,56 МиБ | [GeckoView APK](https://github.com/woparh/wbs-browser/releases/download/v0.1.0-alpha.6/WBS-Browser-Android-0.1.0-alpha.6-GeckoView-arm64.apk) |
 
 Обе редакции отображаются под названием **WBS Browser**, имеют разные идентификаторы приложений и общий интерфейс. Возможности движков различаются. Lite рекомендуется для небольшого APK, GeckoView — если нужен встроенный движок. Сборки доступны для открытого alpha-тестирования.
 
@@ -49,9 +49,11 @@
 - **Закладки**: локальное сохранение, импорт/экспорт HTML и изменение порядка.
 - **Персонализация**: Work / Game / Lite, поиск параметров и настройка виджетов.
 
+- **Обновления**: проверка новых версий GitHub, окно с размером и описанием, установка по подтверждению Android. Первое обновление с alpha.5 требует ручной установки.
+
 ## Проверки
 
-Отладочные APK, Android 8.0 и новее. Контрольные SHA-256 указаны в [примечании к выпуску](https://github.com/woparh/wbs-browser/releases/tag/v0.1.0-alpha.5). Пройдено 49 проверок модели. В Android 9 проверены совместная установка Lite и GeckoView x86 QA, реальная загрузка тестовых веб-страниц, сохранение незавершённого текста при переключении вкладок Lite, подтверждение внешних ссылок и скрытие/возврат панели. Физическое ARM64-устройство и все сайты ещё не проверены.
+Отладочные APK, Android 8.0 и новее. Контрольные SHA-256 указаны в [примечании к выпуску](https://github.com/woparh/wbs-browser/releases/tag/v0.1.0-alpha.6). Пройдено 49 проверок модели. В Android 9 проверены совместная установка Lite и GeckoView x86 QA, реальная загрузка тестовых веб-страниц, сохранение незавершённого текста при переключении вкладок Lite, подтверждение внешних ссылок и скрытие/возврат панели. Физическое ARM64-устройство и все сайты ещё не проверены.
 
 <details>
 <summary>Скриншоты функциональных проверок</summary>
