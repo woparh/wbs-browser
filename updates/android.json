@@ -3,21 +3,29 @@
   "editions": {
     "lite": {
       "packageId": "ru.wopblockstudio.nextandroid.lite",
-      "versionCode": 5,
-      "versionName": "0.1.0-alpha.5-lite",
-      "apkUrl": "https://github.com/woparh/wbs-browser/releases/download/v0.1.0-alpha.5/WBS-Browser-Android-0.1.0-alpha.5-Lite.apk",
-      "sizeBytes": 1332330,
-      "sha256": "996789064d2e0a507b3ae2a599fb86c5d7d1f5f45edea13e84062697c03075b6",
-      "changes": ["Появилась лёгкая версия браузера для экономии трафика.", "Обновили стеклянный интерфейс и полноэкранный режим.", "Добавили компактную панель и карточки вкладок."]
+      "versionCode": 6,
+      "versionName": "0.1.0-alpha.6-lite",
+      "apkUrl": "https://github.com/woparh/wbs-browser/releases/download/v0.1.0-alpha.6/WBS-Browser-Android-0.1.0-alpha.6-Lite.apk",
+      "sizeBytes": 1371701,
+      "sha256": "836975481d5a4835a266778bd5501aa2abe0d75f5253b2e486c9a212c0729c7d",
+      "changes": [
+        "Добавлено окно обновления браузера: новая версия, размер и список изменений.",
+        "Проверка обновлений при запуске, возвращении и каждые 15 минут, пока браузер открыт.",
+        "Перед установкой браузер проверяет безопасность файла. Подтверждение установки остаётся за вами."
+      ]
     },
     "gecko": {
       "packageId": "ru.wopblockstudio.nextandroid",
-      "versionCode": 5,
-      "versionName": "0.1.0-alpha.5",
-      "apkUrl": "https://github.com/woparh/wbs-browser/releases/download/v0.1.0-alpha.5/WBS-Browser-Android-0.1.0-alpha.5-GeckoView-arm64.apk",
-      "sizeBytes": 106448985,
-      "sha256": "e69c344267e007271445bbe03a7a958041888e3bef3a7e5cab47cd7f913d74e8",
-      "changes": ["Обновили стеклянный интерфейс и полноэкранный режим.", "Добавили компактную панель и карточки вкладок.", "Исправили скрытие панели на главной странице."]
+      "versionCode": 6,
+      "versionName": "0.1.0-alpha.6",
+      "apkUrl": "https://github.com/woparh/wbs-browser/releases/download/v0.1.0-alpha.6/WBS-Browser-Android-0.1.0-alpha.6-GeckoView-arm64.apk",
+      "sizeBytes": 106490964,
+      "sha256": "7930c5d810594beaa17ca21abc9bc8fde3308b8a9a64c15ea669434c89ab7679",
+      "changes": [
+        "Добавлено окно обновления браузера: новая версия, размер и список изменений.",
+        "Проверка обновлений при запуске, возвращении и каждые 15 минут, пока браузер открыт.",
+        "Перед установкой браузер проверяет безопасность файла. Подтверждение установки остаётся за вами."
+      ]
     }
   }
 }
