@@ -111,6 +111,45 @@ def validate_delta(sidecar_bytes, candidate, release, current):
     return d
 
 
+CHUNK_BYTES = 1024 * 1024
+CHUNK_FIELDS = {"url", "sizeBytes", "sha256", "blocks"}
+
+
+def validate_chunks(raw, candidate, release, delta=None):
+    """The HTTP chunk map must cover exactly the release's verified APKs and optional patch."""
+    import hashlib
+    tag = release["tag_name"]
+    by_name = {asset["name"]: asset for asset in release["assets"]}
+    metadata = by_name.get("android-chunks.json", {})
+    require(metadata.get("state") == "uploaded" and
+            metadata.get("browser_download_url") == f"https://github.com/{REPO}/releases/download/{tag}/android-chunks.json", "chunk metadata absent")
+    require(metadata.get("size") == len(raw) and metadata.get("digest") == "sha256:" + hashlib.sha256(raw).hexdigest(), "chunk metadata digest or size mismatch")
+    chunks = decode(raw)
+    require(isinstance(chunks, dict) and set(chunks) == {"schema", "blockSize", "assets"} and
+            type(chunks["schema"]) is int and chunks["schema"] == 1 and
+            type(chunks["blockSize"]) is int and chunks["blockSize"] == CHUNK_BYTES, "chunk schema")
+    expected = {item["apkUrl"]: (item["sizeBytes"], item["sha256"]) for item in candidate["editions"].values()}
+    if delta:
+        require(delta["patchUrl"] not in expected, "duplicate expected chunk asset")
+        expected[delta["patchUrl"]] = (delta["patchSizeBytes"], delta["patchSha256"])
+    require(isinstance(chunks["assets"], list) and len(chunks["assets"]) == len(expected), "chunk assets count")
+    seen = set()
+    for item in chunks["assets"]:
+        require(isinstance(item, dict) and set(item) == CHUNK_FIELDS, "chunk asset fields")
+        url = item["url"]
+        require(isinstance(url, str) and url in expected and url not in seen, "unexpected or duplicate chunk asset")
+        seen.add(url)
+        size, digest = expected[url]
+        require(type(item["sizeBytes"]) is int and item["sizeBytes"] == size and item["sha256"] == digest, "chunk asset identity")
+        count = (size + CHUNK_BYTES - 1) // CHUNK_BYTES
+        block_hashes = item["blocks"]
+        require(isinstance(block_hashes, str) and len(block_hashes) == 64 * count and re.fullmatch(r"[0-9a-f]+", block_hashes), "chunk hash count or encoding")
+        a = by_name.get(url.rsplit("/",1)[-1], {})
+        require(a.get("state") == "uploaded" and a.get("browser_download_url") == url and a.get("size") == size and a.get("digest") == "sha256:" + digest, "chunk asset not verified")
+    require(seen == set(expected), "missing chunk asset")
+    return chunks
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--manifest", required=True, type=Path)
@@ -118,6 +157,7 @@ def main():
     p.add_argument("--current-meta", required=True, type=Path)
     p.add_argument("--output", required=True, type=Path)
     p.add_argument("--delta", type=Path)
+    p.add_argument("--chunks", type=Path)
     a = p.parse_args()
     candidate = decode(a.manifest.read_bytes())
     release = decode(a.release.read_bytes(), 2_000_000)
@@ -127,13 +167,20 @@ def main():
     has_delta = any(a["name"] == "android-deltas.json" for a in release["assets"])
     has_patch = any(a["name"].endswith(".wbsdlt") for a in release["assets"])
     require(has_delta == has_patch == bool(a.delta), "delta sidecar and patch must be supplied together")
+    has_chunks = any(a["name"] == "android-chunks.json" for a in release["assets"])
+    require(has_chunks == bool(a.chunks), "chunk sidecar must be supplied")
+    require(manifest["editions"]["gecko"]["versionCode"] < 8 or has_chunks, "verified chunk map required for 0.1.1 and later")
     # Idempotent publication: no writes or historical-base revalidation after the feed advances.
     if old == manifest:
         print("Version already in the feed; no change.")
         return
+    delta = None
     if has_delta:
-        validate_delta(a.delta.read_bytes(), manifest, release, old)
+        delta = validate_delta(a.delta.read_bytes(), manifest, release, old)
         print("Delta validated against previous feed and release asset digests.")
+    if has_chunks:
+        validate_chunks(a.chunks.read_bytes(), manifest, release, delta)
+        print("Chunk map validated against release asset identity and expected block counts.")
     content = json.dumps(manifest, ensure_ascii=False, indent=2) + "\n"
     payload = {"message": "release: update Android manifest for " + release["tag_name"],
                "branch": "main", "sha": meta["sha"], "content": base64.b64encode(content.encode()).decode()}
