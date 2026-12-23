@@ -12,6 +12,10 @@ app/src/main/                 Shared app shell, native UI, data models and resou
   .../AddressPolicy.java      URL/search and external protocol policy
   .../HomeState.java          Tablo and widget ordering
   .../BookmarkCodec.java      Bookmarks import/export
+  .../UpdatePolicy.java       Update manifest validation (alpha.6)
+  .../UpdateTransport.java    Restricted HTTPS and APK transfer (alpha.6)
+  .../UpdateController.java   Update UI and lifecycle (alpha.6)
+  .../UpdateInstallReceiver.java Android installation result (alpha.6)
 app/src/lite/                System WebView backend (Chromium)
 app/src/gecko/               GeckoView backend (ARM64 + x86_64 QA)
 tests/                        Model tests, local HTTP fixtures, reproducible Android QA
