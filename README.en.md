@@ -22,12 +22,12 @@ Two Android editions · Windows under development.
 
 ## Downloads
 
-**Current public test release:** [0.1.2](https://github.com/woparh/wbs-browser/releases/tag/v0.1.2).
+**Current public test release:** [0.1.3](https://github.com/woparh/wbs-browser/releases/tag/v0.1.3).
 
 | Edition | Rendering engine | APK | Download |
 | --- | --- | ---: | --- |
-| Lite | Android system WebView (Chromium) | 1.22 MiB | [Lite APK](https://github.com/woparh/wbs-browser/releases/download/v0.1.2/WBS-Browser-Android-0.1.2-Lite.apk) |
-| GeckoView | Mozilla GeckoView, bundled (ARM64) | 100.11 MiB | [GeckoView APK](https://github.com/woparh/wbs-browser/releases/download/v0.1.2/WBS-Browser-Android-0.1.2-GeckoView-arm64.apk) |
+| Lite | Android system WebView (Chromium) | 1.23 MiB | [Lite APK](https://github.com/woparh/wbs-browser/releases/download/v0.1.3/WBS-Browser-Android-0.1.3-Lite.apk) |
+| GeckoView | Mozilla GeckoView, bundled (ARM64) | 100.12 MiB | [GeckoView APK](https://github.com/woparh/wbs-browser/releases/download/v0.1.3/WBS-Browser-Android-0.1.3-GeckoView-arm64.apk) |
 
 Both apps are displayed as **WBS Browser** and have separate application IDs. They share the interface but rendering capabilities may differ. Choose Lite for a small download, or GeckoView for an embedded rendering engine. The builds are available for public alpha testing.
 
@@ -50,16 +50,16 @@ Actual earlier-alpha Android 9 emulator screenshots, not mockups; current stylin
 - **Tabs** — compact fullscreen searchable cards with real thumbnails and an overflow menu, swipe-to-close, pinning, undo, and optional restoration of ordinary tab addresses across restarts and upgrades (not form contents).
 - **Navigation** — compact toolbar, fullscreen, optional auto-hide and a native reveal control.
 - **Bookmarks** — local storage, ordering, HTML import and export.
-- **Personalization** — 12 palettes, wallpaper gallery, a snow switch, shapes, fonts, Work/Game/Lite modes, settings search and widgets.
+- **Personalization** — palettes, wallpaper gallery, adjustable opacity, a snow switch, shapes, fonts, Work/Game/Lite modes, settings search and widgets.
 - **History and privacy** — searchable, clearable history; confirmed cookie and cache clearing. Private browsing is not implemented yet.
 
 - **Updates** — GitHub release checks, a dialog with download size and release notes, and standard Android installation confirmation. GeckoView supports compact updates from alpha.7. Starting with 0.1.1, the downloader preserves valid blocks and retries only missing or corrupt parts. First-time APK downloads from an external browser remain outside WBS control.
 
-The signed ARM64 patch from 0.1.1 to 0.1.2 is 6.25 MB rather than 104.97 MB (94.05% less transfer). Installation of alpha.7 on physical Android 14 ARM64 was confirmed after repairing corrupted blocks. Physical 0.1.2 acceptance is pending.
+The signed ARM64 patch from 0.1.2 to 0.1.3 is 1.95 MB rather than 104.99 MB (98.15% less transfer). Installation of alpha.7 on physical Android 14 ARM64 was confirmed after repairing corrupted blocks. Physical 0.1.3 acceptance is pending.
 
 ## Verification
 
-Non-debuggable release APKs, Android 8.0 or later. SHA-256 digests are recorded in the [release notes](https://github.com/woparh/wbs-browser/releases/tag/v0.1.2). The build passed 241 JVM checks, Android Lint for both editions, and independent verification of signing, block hashes, architecture, and exact patch reconstruction. Google Play Protect has not confirmed review; compatibility with all devices and sites is not guaranteed.
+Non-debuggable release APKs, Android 8.0 or later. SHA-256 digests are recorded in the [release notes](https://github.com/woparh/wbs-browser/releases/tag/v0.1.3). Both editions passed Android Lint, 127 repeated JVM checks, independent verification of signatures, 105 block hashes, architecture and exact patch reconstruction; menu and tabs were tested on Android 9. Google Play Protect has not confirmed review; compatibility with all devices and sites is not guaranteed.
 
 <details>
 <summary>Functional QA screenshots</summary>
