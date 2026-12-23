@@ -7,7 +7,7 @@
 Браузер WopBlockStudio с собственным интерфейсом Liquid Glass.<br>
 Две версии для Android · Windows в разработке.
 
-![Status](https://img.shields.io/badge/Status-Private%20alpha-8b78ff?style=flat-square)
+![Status](https://img.shields.io/badge/Status-Public%20alpha-8b78ff?style=flat-square)
 ![Android](https://img.shields.io/badge/Android-8.0%2B-3ddc84?style=flat-square)
 ![Windows](https://img.shields.io/badge/Windows-In%20development-64748b?style=flat-square)
 
@@ -19,14 +19,14 @@
 
 ## Скачать
 
-**Текущая закрытая версия:** [0.1.0-alpha.5](https://github.com/woparh/wbs-browser/releases/tag/v0.1.0-alpha.5).
+**Текущая публичная тестовая версия:** [0.1.0-alpha.5](https://github.com/woparh/wbs-browser/releases/tag/v0.1.0-alpha.5).
 
 | Редакция | Движок | APK | Скачать |
 | --- | --- | ---: | --- |
 | Lite | Системный Android WebView (Chromium) | 1,27 МиБ | [Lite APK](https://github.com/woparh/wbs-browser/releases/download/v0.1.0-alpha.5/WBS-Browser-Android-0.1.0-alpha.5-Lite.apk) |
 | GeckoView | Встроенный GeckoView от Mozilla (ARM64) | 101,52 МиБ | [GeckoView APK](https://github.com/woparh/wbs-browser/releases/download/v0.1.0-alpha.5/WBS-Browser-Android-0.1.0-alpha.5-GeckoView-arm64.apk) |
 
-Обе редакции отображаются под названием **WBS Browser**, имеют разные идентификаторы приложений и общий интерфейс. Возможности движков различаются. Lite рекомендуется для небольшого APK, GeckoView — если нужен встроенный движок. Репозиторий и файлы выпусков закрыты.
+Обе редакции отображаются под названием **WBS Browser**, имеют разные идентификаторы приложений и общий интерфейс. Возможности движков различаются. Lite рекомендуется для небольшого APK, GeckoView — если нужен встроенный движок. Сборки доступны для открытого alpha-тестирования.
 
 ## Интерфейс
 
@@ -71,7 +71,13 @@
 2. Сверьте версию и SHA-256.
 3. Установите APK на совместимый Android. При необходимости Android запросит разрешение на установку из выбранного источника.
 
-Не переносите единственную копию важных данных в тестовую сборку. Это закрытая alpha, не публичный стабильный выпуск. Синхронизация аккаунтов и Windows-версия в разработке. Документация доступна на двух языках; это не подтверждает полную локализацию самого интерфейса.
+Не переносите единственную копию важных данных в тестовую сборку. Это публичная alpha, не стабильный выпуск. Синхронизация аккаунтов и Windows-версия в разработке. Документация доступна на двух языках; это не подтверждает полную локализацию самого интерфейса.
+
+## Документация проекта
+
+[Архитектура](docs/ARCHITECTURE.md) · [Обновления](docs/UPDATES.md) · [История версий](CHANGELOG.md) · [Сообщить об ошибке](https://github.com/woparh/wbs-browser/issues/new/choose)
+
+**Важно:** тестовые APK ещё не прошли официальную проверку разработчика Google. Play Protect может показать предупреждение. Не отключайте системную защиту. Установка GeckoView на реальных ARM64-устройствах пока дополнительно проверяется.
 
 ## Windows
 
