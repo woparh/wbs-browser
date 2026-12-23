@@ -22,12 +22,12 @@ Two Android editions · Windows under development.
 
 ## Downloads
 
-**Current public test release:** [0.1.1](https://github.com/woparh/wbs-browser/releases/tag/v0.1.1).
+**Current public test release:** [0.1.2](https://github.com/woparh/wbs-browser/releases/tag/v0.1.2).
 
 | Edition | Rendering engine | APK | Download |
 | --- | --- | ---: | --- |
-| Lite | Android system WebView (Chromium) | 1.25 MiB | [Lite APK](https://github.com/woparh/wbs-browser/releases/download/v0.1.1/WBS-Browser-Android-0.1.1-Lite.apk) |
-| GeckoView | Mozilla GeckoView, bundled (ARM64) | 101.50 MiB | [GeckoView APK](https://github.com/woparh/wbs-browser/releases/download/v0.1.1/WBS-Browser-Android-0.1.1-GeckoView-arm64.apk) |
+| Lite | Android system WebView (Chromium) | 1.22 MiB | [Lite APK](https://github.com/woparh/wbs-browser/releases/download/v0.1.2/WBS-Browser-Android-0.1.2-Lite.apk) |
+| GeckoView | Mozilla GeckoView, bundled (ARM64) | 100.11 MiB | [GeckoView APK](https://github.com/woparh/wbs-browser/releases/download/v0.1.2/WBS-Browser-Android-0.1.2-GeckoView-arm64.apk) |
 
 Both apps are displayed as **WBS Browser** and have separate application IDs. They share the interface but rendering capabilities may differ. Choose Lite for a small download, or GeckoView for an embedded rendering engine. The builds are available for public alpha testing.
 
@@ -41,24 +41,25 @@ Both apps are displayed as **WBS Browser** and have separate application IDs. Th
 
 <div align="center">Home · Liquid Glass menu · Fullscreen</div>
 
-Actual Android 9 emulator screenshots, not mockups. [Screenshot provenance and additional QA captures](docs/screenshots/README.md).
+Actual earlier-alpha Android 9 emulator screenshots, not mockups; current styling has changed. [Screenshot provenance and additional QA captures](docs/screenshots/README.md).
 
 ## Current alpha features
 
 - **Liquid Glass** — translucent surfaces, gradients, selectable visual shapes, palettes, wallpapers and interface fonts.
 - **Speed Dial** — customizable website shortcuts, adding, moving and removing tiles; WBS shortcut stays fixed.
-- **Tabs** — adjacent tabs, searchable card overview, pinning and reopening a recently closed tab.
+- **Tabs** — compact fullscreen searchable cards with real thumbnails and an overflow menu, swipe-to-close, pinning, undo, and optional restoration of ordinary tab addresses across restarts and upgrades (not form contents).
 - **Navigation** — compact toolbar, fullscreen, optional auto-hide and a native reveal control.
 - **Bookmarks** — local storage, ordering, HTML import and export.
-- **Personalization** — Work, Game and Lite modes, settings search, configurable widgets.
+- **Personalization** — 12 palettes, wallpaper gallery, a snow switch, shapes, fonts, Work/Game/Lite modes, settings search and widgets.
+- **History and privacy** — searchable, clearable history; confirmed cookie and cache clearing. Private browsing is not implemented yet.
 
 - **Updates** — GitHub release checks, a dialog with download size and release notes, and standard Android installation confirmation. GeckoView supports compact updates from alpha.7. Starting with 0.1.1, the downloader preserves valid blocks and retries only missing or corrupt parts. First-time APK downloads from an external browser remain outside WBS control.
 
-The signed ARM64 patch from alpha.7 to 0.1.1 was 132 KB instead of 106.4 MB (99.88% less transfer). A synthetic upgrade preserving data after interruption and block corruption was verified on Android 9 x86. Alpha.7 installation on physical Android 14 ARM64 is confirmed; physical 0.1.1 acceptance is pending.
+The signed ARM64 patch from 0.1.1 to 0.1.2 is 6.25 MB rather than 104.97 MB (94.05% less transfer). Installation of alpha.7 on physical Android 14 ARM64 was confirmed after repairing corrupted blocks. Physical 0.1.2 acceptance is pending.
 
 ## Verification
 
-Debug APKs, Android 8.0 or later. SHA-256 digests are recorded in the [release notes](https://github.com/woparh/wbs-browser/releases/tag/v0.1.1). The basic model suite passed 49 checks. Device smoke tests on Android 9 included both editions installed together using the GeckoView x86 QA build, real local-page rendering, and Lite tab-switch/draft, external-link confirmation and toolbar hide/restore scenarios. Physical ARM64 devices and all sites have not been independently certified.
+Non-debuggable release APKs, Android 8.0 or later. SHA-256 digests are recorded in the [release notes](https://github.com/woparh/wbs-browser/releases/tag/v0.1.2). The build passed 241 JVM checks, Android Lint for both editions, and independent verification of signing, block hashes, architecture, and exact patch reconstruction. Google Play Protect has not confirmed review; compatibility with all devices and sites is not guaranteed.
 
 <details>
 <summary>Functional QA screenshots</summary>
@@ -78,11 +79,11 @@ The pages are synthetic local test fixtures, not production websites. See the [s
 2. Verify its version and SHA-256.
 3. Install on a compatible Android device. Android may request permission to install from the selected source. Keep a backup of important data.
 
-This is a public alpha, not a stable release. Account synchronization and the Windows application are still under development. The interface's documentation is available in English and Russian; full app UI localization is not yet a release claim.
+This is a public alpha, not a stable release. Account synchronization, private browsing and the Windows application are still under development. The interface's documentation is available in English and Russian; full app UI localization is not yet a release claim.
 
 ## Project documentation
 
-[Architecture](docs/ARCHITECTURE.md) · [Updates](docs/UPDATES.md) · [Changelog](CHANGELOG.md) · [Report an issue](https://github.com/woparh/wbs-browser/issues/new/choose)
+[Privacy](PRIVACY.md) · [Architecture](docs/ARCHITECTURE.md) · [Updates](docs/UPDATES.md) · [Changelog](CHANGELOG.md) · [Report an issue](https://github.com/woparh/wbs-browser/issues/new/choose)
 
 GeckoView installation on a physical Android 14 ARM64 device has been confirmed. Compatibility across other devices is still being verified.
 
