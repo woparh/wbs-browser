@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "editions": {
+    "lite": {
+      "packageId": "ru.wopblockstudio.nextandroid.lite",
+      "versionCode": 5,
+      "versionName": "0.1.0-alpha.5-lite",
+      "apkUrl": "https://github.com/woparh/wbs-browser/releases/download/v0.1.0-alpha.5/WBS-Browser-Android-0.1.0-alpha.5-Lite.apk",
+      "sizeBytes": 1332330,
+      "sha256": "996789064d2e0a507b3ae2a599fb86c5d7d1f5f45edea13e84062697c03075b6",
+      "changes": ["Появилась лёгкая версия браузера для экономии трафика.", "Обновили стеклянный интерфейс и полноэкранный режим.", "Добавили компактную панель и карточки вкладок."]
+    },
+    "gecko": {
+      "packageId": "ru.wopblockstudio.nextandroid",
+      "versionCode": 5,
+      "versionName": "0.1.0-alpha.5",
+      "apkUrl": "https://github.com/woparh/wbs-browser/releases/download/v0.1.0-alpha.5/WBS-Browser-Android-0.1.0-alpha.5-GeckoView-arm64.apk",
+      "sizeBytes": 106448985,
+      "sha256": "e69c344267e007271445bbe03a7a958041888e3bef3a7e5cab47cd7f913d74e8",
+      "changes": ["Обновили стеклянный интерфейс и полноэкранный режим.", "Добавили компактную панель и карточки вкладок.", "Исправили скрытие панели на главной странице."]
+    }
+  }
+}
