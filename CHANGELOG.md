@@ -1,5 +1,25 @@
 # История версий / Changelog
 
+## 0.1.1 — 23 декабря 2026
+
+- Браузер загружает обновления проверяемыми блоками и сохраняет уже полученные исправные части.
+- При обрыве связи или повреждении загружаются только нужные блоки; повторный трафик ограничен.
+- Компактное обновление GeckoView с alpha.7 занимает около 132 КБ вместо 106,4 МБ. Установка подтверждается Android.
+- В начале документации добавлено предупреждение о незавершённой проверке разработчика Google.
+
+Новый механизм докачки используется при обновлениях после установки 0.1.1. Первое скачивание APK через сторонний браузер WBS не контролирует.
+
+### English
+
+- Downloads updates in verified blocks and preserves valid data.
+- Resumes after interruptions and retries corrupted blocks with a bounded data budget.
+- The compact GeckoView update from alpha.7 is about 132 KB rather than 106.4 MB. Android confirms installation.
+- Added a prominent Google developer-verification warning.
+
+Verified resumption is available for future updates after 0.1.1 is installed; external browsers' first APK downloads are outside WBS control.
+
+---
+
 ## 0.1.0-alpha.7 — 23 декабря 2026
 
 - Добавили поддержку компактных обновлений большой версии GeckoView. Патч в проверке занял 209 КБ вместо 106,5 МБ.
