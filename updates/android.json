@@ -3,32 +3,32 @@
   "editions": {
     "lite": {
       "packageId": "ru.wopblockstudio.nextandroid.lite",
-      "versionCode": 18,
-      "versionName": "0.1.11-lite",
-      "apkUrl": "https://github.com/woparh/wbs-browser/releases/download/v0.1.11/WBS-Browser-Android-0.1.11-Lite.apk",
-      "sizeBytes": 1661431,
-      "sha256": "493a67751ed243306477032f6e1aac0eb470fd659fdc8f3b80ae88574114bd20",
+      "versionCode": 19,
+      "versionName": "0.1.12-lite",
+      "apkUrl": "https://github.com/woparh/wbs-browser/releases/download/v0.1.12/WBS-Browser-Android-0.1.12-Lite.apk",
+      "sizeBytes": 1694740,
+      "sha256": "8f24b7eb0c7f69f43adffe67a9477497746848d8ab98c607d55363a64f6da568",
       "changes": [
-        "Discord и Telegram в Табло теперь открывают веб-версии. Логотип, поиск и быстрые ссылки расположены ближе к нижней части главной страницы.",
-        "Погодный виджет можно перемещать, а его иконка меняется и анимируется в зависимости от погоды. Семь звуков интерфейса теперь различаются.",
-        "В главном меню сразу отображается подключённый профиль WBS. Уведомления не накладываются на элементы, большие панели закрываются свайпом за ручку.",
-        "При вводе адреса и поискового запроса появляются локальные подсказки. В адресной строке отображается домен и доступная иконка сайта; полный адрес доступен при редактировании.",
-        "Улучшена автоматическая проверка обновлений. Плашка не должна отвлекать от ввода текста и появляется после выхода из настроек."
+        "Русский и английский интерфейс; язык выбирается при первом запуске и в настройках. | EN: Russian and English interface, selectable on first launch and in Settings.",
+        "Документы получили фирменные кнопки, выбор языка и возврат в настройки. | EN: Legal documents have branded buttons, a language switch and return to Settings.",
+        "Автоскрытие панели работает при вертикальных жестах и в прокручиваемых областях сайтов. | EN: Toolbar auto-hide supports vertical gestures, including nested page scrolling.",
+        "Новая анимированная загрузка в обеих редакциях, с учётом режима экономии ресурсов. | EN: New loading animation in both editions, with reduced effects in resource-saving mode.",
+        "В GeckoView фон загрузки может показывать предыдущую обычную страницу через стеклянную линзу. | EN: GeckoView can show the previous regular page as the loading background through a glass lens."
       ]
     },
     "gecko": {
       "packageId": "ru.wopblockstudio.nextandroid",
-      "versionCode": 18,
-      "versionName": "0.1.11",
-      "apkUrl": "https://github.com/woparh/wbs-browser/releases/download/v0.1.11/WBS-Browser-Android-0.1.11-GeckoView-arm64.apk",
-      "sizeBytes": 105344636,
-      "sha256": "967bc7a6dcf0f7bc6f57bbf395091c976fd1112b91b771463ce9d8a8336784dc",
+      "versionCode": 19,
+      "versionName": "0.1.12",
+      "apkUrl": "https://github.com/woparh/wbs-browser/releases/download/v0.1.12/WBS-Browser-Android-0.1.12-GeckoView-arm64.apk",
+      "sizeBytes": 105377481,
+      "sha256": "53d5b32350347929caeb90b8e95a2f9fafdc9576edf5d8ffe66164fba1a24160",
       "changes": [
-        "Discord и Telegram в Табло теперь открывают веб-версии. Логотип, поиск и быстрые ссылки расположены ближе к нижней части главной страницы.",
-        "Погодный виджет можно перемещать, а его иконка меняется и анимируется в зависимости от погоды. Семь звуков интерфейса теперь различаются.",
-        "В главном меню сразу отображается подключённый профиль WBS. Уведомления не накладываются на элементы, большие панели закрываются свайпом за ручку.",
-        "При вводе адреса и поискового запроса появляются локальные подсказки. В адресной строке отображается домен и доступная иконка сайта; полный адрес доступен при редактировании.",
-        "Улучшена автоматическая проверка обновлений. Плашка не должна отвлекать от ввода текста и появляется после выхода из настроек."
+        "Русский и английский интерфейс; язык выбирается при первом запуске и в настройках. | EN: Russian and English interface, selectable on first launch and in Settings.",
+        "Документы получили фирменные кнопки, выбор языка и возврат в настройки. | EN: Legal documents have branded buttons, a language switch and return to Settings.",
+        "Автоскрытие панели работает при вертикальных жестах и в прокручиваемых областях сайтов. | EN: Toolbar auto-hide supports vertical gestures, including nested page scrolling.",
+        "Новая анимированная загрузка в обеих редакциях, с учётом режима экономии ресурсов. | EN: New loading animation in both editions, with reduced effects in resource-saving mode.",
+        "В GeckoView фон загрузки может показывать предыдущую обычную страницу через стеклянную линзу. | EN: GeckoView can show the previous regular page as the loading background through a glass lens."
       ]
     }
   }
