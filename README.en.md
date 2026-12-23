@@ -14,14 +14,14 @@ A WopBlockStudio browser with an original Liquid Glass interface. Two Android ed
 
 ## Downloads
 
-The current public test release is [0.1.11](https://github.com/woparh/wbs-browser/releases/tag/v0.1.11).
+The current public test release is [0.1.12](https://github.com/woparh/wbs-browser/releases/tag/v0.1.12).
 
 | Edition | Rendering engine | APK size | Download |
 | --- | --- | ---: | --- |
-| Lite | Android system WebView | 1.66 MB | [Lite APK](https://github.com/woparh/wbs-browser/releases/download/v0.1.11/WBS-Browser-Android-0.1.11-Lite.apk) |
-| GeckoView | Bundled Mozilla engine, ARM64 | 105.34 MB | [GeckoView APK](https://github.com/woparh/wbs-browser/releases/download/v0.1.11/WBS-Browser-Android-0.1.11-GeckoView-arm64.apk) |
+| Lite | Android system WebView | 1.69 MB | [Lite APK](https://github.com/woparh/wbs-browser/releases/download/v0.1.12/WBS-Browser-Android-0.1.12-Lite.apk) |
+| GeckoView | Bundled Mozilla engine, ARM64 | 105.38 MB | [GeckoView APK](https://github.com/woparh/wbs-browser/releases/download/v0.1.12/WBS-Browser-Android-0.1.12-GeckoView-arm64.apk) |
 
-Both editions are named WBS Browser and share an interface, but use separate application IDs and different engines. GeckoView can update from 0.1.10 using a 2.46 MB patch when the installed base matches.
+Both editions are named WBS Browser and share an interface, but use separate application IDs and different engines. GeckoView can update from 0.1.11 using a 5.70 MB patch when the installed base matches.
 
 > [!WARNING]
 > This is a test release, not a stable version. Google developer verification has not been completed, so Play Protect may warn about or block installation. Download APKs only from official releases, verify SHA-256 and keep system protection enabled.
@@ -38,6 +38,9 @@ Actual screenshots of an earlier Android alpha, not mockups. The current design 
 
 ## Features
 
+- **Interface language.** Russian and English, selected on first launch or in Settings. Legal documents are available in both languages.
+- **Loading animation.** GeckoView can display a blurred regular previous page in memory behind the glass lens. Turn it off in Privacy. Lite and private mode use the branded background without a website frame.
+
 - **Personalization.** Liquid Glass, themes, palettes, wallpapers, visual shapes, fonts, clocks, weather and configurable touch effects. Lite mode reduces visual effects to conserve resources.
 - **Speed Dial.** Add, move and remove shortcuts, choose the preferred number of tiles per row and use an adaptive layout on phones and tablets.
 - **Navigation.** Compact top or bottom toolbar, auto-hide, fullscreen, website icon and hostname in the address bar; editing reveals the complete URL. Suggestions use local bookmarks, history and Speed Dial.
@@ -50,7 +53,7 @@ Actual screenshots of an earlier Android alpha, not mockups. The current design 
 
 ## Verification and limitations
 
-Both editions build successfully, with no Android Lint errors. The test emulator confirmed that a preliminary Lite 0.1.11 update preserves ten synthetic tabs and shows a compact hostname. The final signed APKs and exact GeckoView update reconstruction were verified. Live suggestions, GeckoView site icons, the automatic update dialog and the paired profile still need real-device acceptance.
+Both editions build successfully, with no Android Lint errors. The test emulator confirmed that a preliminary Lite 0.1.12 update preserves ten synthetic tabs and switches to English. Final APK signatures and exact GeckoView update reconstruction were verified. The new loading background, legal-document return flow and website gestures still need real-device acceptance.
 
 Physical compatibility across all phones, tablets and websites has not been established. Cross-device bookmark synchronization with the future Windows edition requires separate acceptance testing.
 
