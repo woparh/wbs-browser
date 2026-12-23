@@ -1,5 +1,23 @@
 # История версий / Changelog
 
+## 0.1.0-alpha.6 — 23 декабря 2026
+
+- Добавили окно обновления с размером и понятным описанием изменений.
+- Браузер проверяет новые версии при запуске, возвращении и каждые 15 минут, пока открыт.
+- Обновление можно отложить; перед установкой проверяются файл и подпись. Подтверждение Android остаётся за пользователем.
+
+Первый переход с alpha.5 на alpha.6 выполняется вручную. Дельта-обновления ещё не включены.
+
+### English
+
+- Added an update dialog with download size and readable release notes.
+- Checks on startup, resume, and every 15 minutes while the browser is open.
+- Updates can be postponed; the APK and signature are verified and Android asks the user to confirm installation.
+
+The first upgrade from alpha.5 to alpha.6 is manual. Delta updates are not enabled yet.
+
+---
+
 ## 0.1.0-alpha.5 — 23 декабря 2026
 
 - Появились две версии WBS Browser: маленькая Lite и со встроенным GeckoView.
