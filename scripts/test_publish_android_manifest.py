@@ -48,6 +48,18 @@ class ManifestTest(unittest.TestCase):
     def test_malformed_tag(self):
         m, r = fixture(); r['tag_name'] = 'v0.1.0-alpha.6/other'; self.assertRaises(ValueError, validate, m, r, BASE)
 
+    def test_asset_too_large(self):
+        m, r = fixture(); m['editions']['lite']['sizeBytes'] = 256*1024**2+1; self.assertRaises(ValueError, validate, m, r, BASE)
+    def test_asset_too_small(self):
+        m, r = fixture(); m['editions']['lite']['sizeBytes'] = 1023; self.assertRaises(ValueError, validate, m, r, BASE)
+    def test_long_version(self):
+        m, r = fixture(); r['tag_name'] = 'v123456.1.0-alpha.6'; self.assertRaises(ValueError, validate, m, r, BASE)
+    def test_utf16_note_bound(self):
+        m, r = fixture(); m['editions']['lite']['changes'] = ['😀'*141]; self.assertRaises(ValueError, validate, m, r, BASE)
+    def test_del_and_bidi_notes(self):
+        for c in ('\x7f','\u202e','\u2066'):
+            m, r = fixture(); m['editions']['lite']['changes'] = ['a'+c+'b']; self.assertRaises(ValueError, validate, m, r, BASE)
+
 
 if __name__ == '__main__':
     unittest.main()
