@@ -1,5 +1,23 @@
 # История версий / Changelog
 
+## 0.1.2 — 23 декабря 2026
+
+- Сохранение списка обычных вкладок при перезапуске и обновлении, с возможностью отключения.
+- Карточки вкладок, поиск, закрытие свайпом, отмена закрытия и защита закреплённых вкладок.
+- Новое меню, 12 палитр, галерея фонов и отключаемый снег.
+- История посещений и отдельная очистка cookies и кэша.
+- Обе сборки без режима отладки. Компактный патч GeckoView с 0.1.1 — 6,25 МБ вместо 104,97 МБ.
+
+### English
+
+- Optional restoration of ordinary tab addresses across restarts and upgrades.
+- Tab cards, search, swipe closing, undo and pinned-tab protection.
+- New menu, twelve palettes, wallpaper gallery and optional snow.
+- Browsing history and confirmed cookie/cache clearing.
+- Non-debuggable builds and a 6.25 MB GeckoView patch from 0.1.1 rather than 104.97 MB.
+
+---
+
 ## 0.1.1 — 23 декабря 2026
 
 - Браузер загружает обновления проверяемыми блоками и сохраняет уже полученные исправные части.
