@@ -6,7 +6,7 @@
 
 A WopBlockStudio browser with an original Liquid Glass interface. Two Android editions are available; Windows is being developed separately.
 
-![Android](https://img.shields.io/badge/Android-8.0%2B-3ddc84?style=flat-square) ![Status](https://img.shields.io/badge/Release-0.1.17%20%7C%20Public%20alpha-8b78ff?style=flat-square) ![Windows](https://img.shields.io/badge/Windows-In%20development-64748b?style=flat-square)
+![Android](https://img.shields.io/badge/Android-8.0%2B-3ddc84?style=flat-square) ![Status](https://img.shields.io/badge/Release-0.1.18%20%7C%20Public%20alpha-8b78ff?style=flat-square) ![Windows](https://img.shields.io/badge/Windows-In%20development-64748b?style=flat-square)
 
 [Русский](README.md) · **English** · [Releases](https://github.com/woparh/wbs-browser/releases) · [License](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
@@ -14,14 +14,14 @@ A WopBlockStudio browser with an original Liquid Glass interface. Two Android ed
 
 ## Downloads
 
-The current public test release is [0.1.17](https://github.com/woparh/wbs-browser/releases/tag/v0.1.17).
+The current public test release is [0.1.18](https://github.com/woparh/wbs-browser/releases/tag/v0.1.18).
 
 | Edition | Rendering engine | APK size | Download |
 | --- | --- | ---: | --- |
-| Lite | Android system WebView | 33.71 MB | [Lite APK](https://github.com/woparh/wbs-browser/releases/download/v0.1.17/WBS-Browser-Android-0.1.17-Lite.apk) |
-| GeckoView | Bundled Mozilla engine, ARM64 | 114.36 MB | [GeckoView APK](https://github.com/woparh/wbs-browser/releases/download/v0.1.17/WBS-Browser-Android-0.1.17-GeckoView-arm64.apk) |
+| Lite | Android system WebView | 33.72 MB | [Lite APK](https://github.com/woparh/wbs-browser/releases/download/v0.1.18/WBS-Browser-Android-0.1.18-Lite.apk) |
+| GeckoView | Bundled Mozilla engine, ARM64 | 114.37 MB | [GeckoView APK](https://github.com/woparh/wbs-browser/releases/download/v0.1.18/WBS-Browser-Android-0.1.18-GeckoView-arm64.apk) |
 
-Both editions are named WBS Browser and share an interface, but use separate application IDs and different engines. GeckoView can update from the matching public 0.1.16 build using a 14.91 MB patch. Download the full APK for a first-time installation.
+Both editions are named WBS Browser and share an interface, but use separate application IDs and different engines. GeckoView can update from the matching public 0.1.17 build using a 3.28 MB patch. Download the full APK for a first-time installation.
 
 > [!WARNING]
 > This is a test release, not a stable version. Google developer verification has not been completed, so Play Protect may warn about or block installation. Download APKs only from official releases, verify SHA-256 and keep system protection enabled.
@@ -34,7 +34,7 @@ Both editions are named WBS Browser and share an interface, but use separate app
   <img src="docs/screenshots/language-ru-0.1.12-lite.png" width="216" alt="WBS Browser language and accessibility (Lite 0.1.12)">
 </p>
 
-Actual Lite screenshots: Home on 0.1.10, Settings and language options on 0.1.12. Captured on an Android emulator, not mockups. These show earlier versions, not the current 0.1.17. [Screenshot details](docs/screenshots/README.md).
+Actual Lite screenshots: Home on 0.1.10, Settings and language options on 0.1.12. Captured on an Android emulator, not mockups. These show earlier versions, not the current 0.1.18. [Screenshot details](docs/screenshots/README.md).
 
 ## Features
 
@@ -52,7 +52,11 @@ Actual Lite screenshots: Home on 0.1.10, Settings and language options on 0.1.12
 - **Media player.** Control supported media sessions. Background playback and fullscreen depend on the website and Android. Picture-in-picture is temporarily disabled in 0.1.15 after a real-device playback issue.
 - **Updates.** Foreground GitHub checks, compact updates from a matching base, hash and signature validation, and Android installation confirmation. Missing or damaged download blocks may be retried.
 
-## What's new in 0.1.17
+## What's new in 0.1.18
+
+Improved website icon loading and broader memory-only tab preview capture. Added a custom Translate action for selected text and optional Russian/English model setup after updating, also available in extension settings.
+
+### Previous release: 0.1.17
 
 On-device page and selected-text translation, custom language picker, optional site auto-translation and return to the original page. Language models download on request. Real icons for visited sites in bookmarks and Speed Dial, plus background tab preview capture after the page loads.
 
@@ -66,13 +70,13 @@ Fixed a crash when submitting a Home search, choosing suggestions or opening sho
 
 ## Verification and limitations
 
-Both 0.1.17 editions were built and signed. GitHub asset checksums, exact GeckoView reconstruction from the 0.1.16 package, the update feed and Firefox EN→RU model integrity were verified. This is a public test release. Compatibility with every website, tablet and phone is not guaranteed. Bookmark synchronization with the future Windows edition has not been verified.
+Both 0.1.18 editions were built and signed. GitHub asset checksums, exact GeckoView reconstruction from the 0.1.17 package and the update feed were verified. This is a public test release; compatibility with every website, tablet and phone is not guaranteed. Bookmark synchronization with the future Windows edition has not been verified.
 
 ## Help test WBS Browser
 
 We're looking for Android testers. Try search, links, tabs, appearance settings, bookmarks, updates and fullscreen video. If you find a problem, include what you tapped, the edition, phone model and Android version. You can attach a screenshot without personal data or copy the local diagnostics from Settings → About.
 
-[Report an issue](https://github.com/woparh/wbs-browser/issues/new/choose) · [Download 0.1.17](https://github.com/woparh/wbs-browser/releases/tag/v0.1.17).
+[Report an issue](https://github.com/woparh/wbs-browser/issues/new/choose) · [Download 0.1.18](https://github.com/woparh/wbs-browser/releases/tag/v0.1.18).
 
 ## Installation and help
 
