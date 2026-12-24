@@ -6,7 +6,7 @@
 
 A WopBlockStudio browser with an original Liquid Glass interface. Two Android editions are available; Windows is being developed separately.
 
-![Android](https://img.shields.io/badge/Android-8.0%2B-3ddc84?style=flat-square) ![Status](https://img.shields.io/badge/Release-0.1.19%20%7C%20Public%20alpha-8b78ff?style=flat-square) ![Windows](https://img.shields.io/badge/Windows-In%20development-64748b?style=flat-square)
+![Android](https://img.shields.io/badge/Android-8.0%2B-3ddc84?style=flat-square) ![Status](https://img.shields.io/badge/Release-0.1.22%20%7C%20Public%20release-8b78ff?style=flat-square) ![Windows](https://img.shields.io/badge/Windows-In%20development-64748b?style=flat-square)
 
 [Русский](README.md) · **English** · [Releases](https://github.com/woparh/wbs-browser/releases) · [License](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
@@ -14,12 +14,12 @@ A WopBlockStudio browser with an original Liquid Glass interface. Two Android ed
 
 ## Downloads
 
-The current public test release is [0.1.19](https://github.com/woparh/wbs-browser/releases/tag/v0.1.19).
+The current public release is [0.1.22](https://github.com/woparh/wbs-browser/releases/tag/v0.1.22).
 
 | Edition | Rendering engine | APK size | Download |
 | --- | --- | ---: | --- |
-| Lite | Android system WebView | 33.74 MB | [Lite APK](https://github.com/woparh/wbs-browser/releases/download/v0.1.19/WBS-Browser-Android-0.1.19-Lite.apk) |
-| GeckoView | Bundled Mozilla engine, ARM64 | 114.43 MB | [GeckoView APK](https://github.com/woparh/wbs-browser/releases/download/v0.1.19/WBS-Browser-Android-0.1.19-GeckoView-arm64.apk) |
+| Lite | Android system WebView | 33.75 MB | [Lite APK](https://github.com/woparh/wbs-browser/releases/download/v0.1.22/WBS-Browser-Android-0.1.22-Lite.apk) |
+| GeckoView | Bundled Mozilla engine, ARM64 | 114.44 MB | [GeckoView APK](https://github.com/woparh/wbs-browser/releases/download/v0.1.22/WBS-Browser-Android-0.1.22-GeckoView-arm64.apk) |
 
 Both editions are named WBS Browser and share an interface, but use separate application IDs and different engines. GeckoView can update from the matching public 0.1.17 build using a 3.28 MB patch. Download the full APK for a first-time installation.
 
@@ -34,7 +34,7 @@ Both editions are named WBS Browser and share an interface, but use separate app
   <img src="docs/screenshots/language-ru-0.1.12-lite.png" width="216" alt="WBS Browser language and accessibility (Lite 0.1.12)">
 </p>
 
-Actual Lite screenshots: Home on 0.1.10, Settings and language options on 0.1.12. Captured on an Android emulator, not mockups. These show earlier versions, not the current 0.1.19. [Screenshot details](docs/screenshots/README.md).
+Actual Lite screenshots: Home on 0.1.10, Settings and language options on 0.1.12. Captured on an Android emulator, not mockups. These show earlier versions, not the current 0.1.22. [Screenshot details](docs/screenshots/README.md).
 
 ## Features
 
@@ -52,9 +52,9 @@ Actual Lite screenshots: Home on 0.1.10, Settings and language options on 0.1.12
 - **Media player.** Control supported media sessions. Background playback and fullscreen depend on the website and Android. Picture-in-picture is temporarily disabled in 0.1.15 after a real-device playback issue.
 - **Updates.** Foreground GitHub checks, compact updates from a matching base, hash and signature validation, and Android installation confirmation. Missing or damaged download blocks may be retried.
 
-## What's new in 0.1.19
+## What's new in 0.1.22
 
-Smart translation direction (Russian to English, other detected languages to Russian), target language changes in the result and background model preparation after consent. Website icons are fetched directly and refreshed periodically. Clearer real tab thumbnails can optionally be encrypted and kept locally across restarts. When bookmark sync is enabled, Android checks account changes every 20 seconds while open. Thumbnails and browsing history are not synced.
+Fixed the bookmark sync setup crash and added support for ordinary dashboard links, supported navigation parameters and section anchors. Previously skipped bookmarks can be reviewed without turning sync off. Additions, edits and deletions of synced bookmarks are supported in both WBS account groups. Pending changes are retained on network failure; browsing history, passwords and previews are not synchronized.
 
 ### Previous release: 0.1.17
 
@@ -70,13 +70,13 @@ Fixed a crash when submitting a Home search, choosing suggestions or opening sho
 
 ## Verification and limitations
 
-Both 0.1.19 editions were built and signed. GitHub asset checksums, exact GeckoView reconstruction from the 0.1.18 package and the update feed were verified. This is a public test release; compatibility with every website, tablet and phone is not guaranteed. Bookmark synchronization with the future Windows edition has not been verified.
+Both 0.1.22 editions were built and signed. GitHub asset checksums, exact GeckoView reconstruction from public 0.1.19 (3.35 MB patch), and the update feed were verified. Both-group server scenarios and APK classes were checked on Android 35 ART in an emulator. Compatibility with every website, tablet or phone is not guaranteed. Sync with Windows requires a compatible desktop build, which has not been publicly released.
 
 ## Help test WBS Browser
 
 We're looking for Android testers. Try search, links, tabs, appearance settings, bookmarks, updates and fullscreen video. If you find a problem, include what you tapped, the edition, phone model and Android version. You can attach a screenshot without personal data or copy the local diagnostics from Settings → About.
 
-[Report an issue](https://github.com/woparh/wbs-browser/issues/new/choose) · [Download 0.1.19](https://github.com/woparh/wbs-browser/releases/tag/v0.1.19).
+[Report an issue](https://github.com/woparh/wbs-browser/issues/new/choose) · [Download 0.1.22](https://github.com/woparh/wbs-browser/releases/tag/v0.1.22).
 
 ## Installation and help
 
