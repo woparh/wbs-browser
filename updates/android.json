@@ -1,34 +1,34 @@
 {
   "schema": 1,
   "editions": {
-    "lite": {
-      "packageId": "ru.wopblockstudio.nextandroid.lite",
-      "versionCode": 27,
-      "versionName": "0.1.19-lite",
-      "apkUrl": "https://github.com/woparh/wbs-browser/releases/download/v0.1.19/WBS-Browser-Android-0.1.19-Lite.apk",
-      "sizeBytes": 33741166,
-      "sha256": "c38aa54d4bde9895f00222ff804d1a5b022d6d814245526817822a90045c328f",
-      "changes": [
-        "Умный выбор языка: русский переводится на английский, иностранный — на русский, язык результата можно сменить. | EN: Smart target language, with a choice after translation.",
-        "Русский и английский подготавливаются в фоне после согласия, с запасным переходом в официальный Google Переводчик. | EN: Background language preparation and an optional Google Translate website fallback.",
-        "Реальные иконки сайтов в адресной строке, закладках и на Табло загружаются с самого сайта и периодически обновляются. | EN: Real first-party icons in the address bar, bookmarks, and Speed Dial refresh periodically.",
-        "Улучшили качество превью и отдельную очередь кадров; по желанию сохраняются зашифрованные превью между запусками, только локально. | EN: Improved real tab previews, with optional encrypted local snapshots across restarts.",
-        "При включённой синхронизации закладок Android проверяет изменения аккаунта каждые 20 секунд в открытом браузере. | EN: When bookmark sync is enabled, Android checks account changes every 20 seconds while open."
-      ]
-    },
     "gecko": {
       "packageId": "ru.wopblockstudio.nextandroid",
-      "versionCode": 27,
-      "versionName": "0.1.19",
-      "apkUrl": "https://github.com/woparh/wbs-browser/releases/download/v0.1.19/WBS-Browser-Android-0.1.19-GeckoView-arm64.apk",
-      "sizeBytes": 114429443,
-      "sha256": "204b1c4b07553302c445b76006bae1a78e63bf5d43e7a68daa183507d322b732",
+      "versionCode": 30,
+      "versionName": "0.1.22",
+      "apkUrl": "https://github.com/woparh/wbs-browser/releases/download/v0.1.22/WBS-Browser-Android-0.1.22-GeckoView-arm64.apk",
+      "sizeBytes": 114437789,
+      "sha256": "893d487c03d08708385e84636f7d0ffeb5c23d61360843c8b56925ea11cbb9ee",
       "changes": [
-        "Умный выбор языка: русский переводится на английский, иностранный — на русский, язык результата можно сменить. | EN: Smart target language, with a choice after translation.",
-        "Русский и английский подготавливаются в фоне после согласия, с запасным переходом в официальный Google Переводчик. | EN: Background language preparation and an optional Google Translate website fallback.",
-        "Реальные иконки сайтов в адресной строке, закладках и на Табло загружаются с самого сайта и периодически обновляются. | EN: Real first-party icons in the address bar, bookmarks, and Speed Dial refresh periodically.",
-        "Улучшили качество превью и отдельную очередь кадров; по желанию сохраняются зашифрованные превью между запусками, только локально. | EN: Improved real tab previews, with optional encrypted local snapshots across restarts.",
-        "При включённой синхронизации закладок Android проверяет изменения аккаунта каждые 20 секунд в открытом браузере. | EN: When bookmark sync is enabled, Android checks account changes every 20 seconds while open."
+        "Исправлен вылет при открытии настройки синхронизации закладок. | EN: Fixed a crash when opening bookmark sync settings.",
+        "Обычные адреса кабинетов, поддерживаемые параметры и переходы к разделам теперь можно синхронизировать. | EN: Sync supported dashboard links, navigation parameters and section anchors.",
+        "Изменения и удаления синхронизированных закладок обеих групп передаются между подключёнными устройствами. | EN: Edits and deletions propagate across paired devices in either group.",
+        "Можно добавить ранее пропущенные закладки, не выключая синхронизацию. Чувствительные адреса остаются локально. | EN: Review previously skipped bookmarks without disabling sync; sensitive links stay local.",
+        "Очередь сохраняется при сбое связи, обновления выполняются в открытом браузере. | EN: Pending changes are retained on network failure; sync runs while the browser is open."
+      ]
+    },
+    "lite": {
+      "packageId": "ru.wopblockstudio.nextandroid.lite",
+      "versionCode": 30,
+      "versionName": "0.1.22-lite",
+      "apkUrl": "https://github.com/woparh/wbs-browser/releases/download/v0.1.22/WBS-Browser-Android-0.1.22-Lite.apk",
+      "sizeBytes": 33751232,
+      "sha256": "62b0186c913f963503df869eebc7e825dee8fd0c75231849d31d8856bf7d11ff",
+      "changes": [
+        "Исправлен вылет при открытии настройки синхронизации закладок. | EN: Fixed a crash when opening bookmark sync settings.",
+        "Обычные адреса кабинетов, поддерживаемые параметры и переходы к разделам теперь можно синхронизировать. | EN: Sync supported dashboard links, navigation parameters and section anchors.",
+        "Изменения и удаления синхронизированных закладок обеих групп передаются между подключёнными устройствами. | EN: Edits and deletions propagate across paired devices in either group.",
+        "Можно добавить ранее пропущенные закладки, не выключая синхронизацию. Чувствительные адреса остаются локально. | EN: Review previously skipped bookmarks without disabling sync; sensitive links stay local.",
+        "Очередь сохраняется при сбое связи, обновления выполняются в открытом браузере. | EN: Pending changes are retained on network failure; sync runs while the browser is open."
       ]
     }
   }
