@@ -3,28 +3,32 @@
   "editions": {
     "lite": {
       "packageId": "ru.wopblockstudio.nextandroid.lite",
-      "versionCode": 24,
-      "versionName": "0.1.16-lite",
-      "apkUrl": "https://github.com/woparh/wbs-browser/releases/download/v0.1.16/WBS-Browser-Android-0.1.16-Lite.apk",
-      "sizeBytes": 1727704,
-      "sha256": "6db4033d1a51df3e2bf8b0fb851ad15703cf37dfcc16f1af6b956c24118b3f5f",
+      "versionCode": 25,
+      "versionName": "0.1.17-lite",
+      "apkUrl": "https://github.com/woparh/wbs-browser/releases/download/v0.1.17/WBS-Browser-Android-0.1.17-Lite.apk",
+      "sizeBytes": 33712082,
+      "sha256": "f12be5da8fb1f77eb5213b2643eb6e2be6080cfabe154c0254597a1af649140c",
       "changes": [
-        "Панель браузера больше не появляется и не исчезает от инерции прокрутки, движения страницы и небольших свайпов. | EN: The toolbar no longer flickers during scroll inertia, page movement or small swipes.",
-        "Для раскрытия скрытой панели нужен уверенный обратный свайп или нажатие на ручку. | EN: Reveal the hidden toolbar with a deliberate reverse swipe or by tapping its handle.",
-        "В настройках поиска и навигации появился режим чтения: скрытая панель открывается только нажатием на ручку. | EN: Search and navigation settings now include a reading option to reveal the toolbar only with its handle."
+        "Добавили перевод страниц и выделенного текста с фирменным меню выбора языков. | EN: Added page and selected-text translation with a custom language picker.",
+        "Языковые модели скачиваются отдельно по запросу; перевод выполняется локально. | EN: Language models download on request; translation runs on-device.",
+        "Добавили автоперевод для выбранного сайта и возврат к оригиналу. | EN: Added optional site auto-translation and a return to the original page.",
+        "Превью открытых вкладок теперь формируются в фоне после завершения загрузки страницы. | EN: Tab previews are captured in the background after the page loads.",
+        "В закладках и на Табло отображаются реальные иконки посещённых сайтов с локальным кэшированием. | EN: Bookmarks and Speed Dial show real icons of visited sites with local caching."
       ]
     },
     "gecko": {
       "packageId": "ru.wopblockstudio.nextandroid",
-      "versionCode": 24,
-      "versionName": "0.1.16",
-      "apkUrl": "https://github.com/woparh/wbs-browser/releases/download/v0.1.16/WBS-Browser-Android-0.1.16-GeckoView-arm64.apk",
-      "sizeBytes": 105414345,
-      "sha256": "2cb07cb6fc6accb8e3e8714c79ab1d45a060aa736c9c304ae069e863a8a513dc",
+      "versionCode": 25,
+      "versionName": "0.1.17",
+      "apkUrl": "https://github.com/woparh/wbs-browser/releases/download/v0.1.17/WBS-Browser-Android-0.1.17-GeckoView-arm64.apk",
+      "sizeBytes": 114355516,
+      "sha256": "6951e7f228a2de85453a13e34341272e8bf10cb147d940ae1e8180bcb6c1d75f",
       "changes": [
-        "Панель браузера больше не появляется и не исчезает от инерции прокрутки, движения страницы и небольших свайпов. | EN: The toolbar no longer flickers during scroll inertia, page movement or small swipes.",
-        "Для раскрытия скрытой панели нужен уверенный обратный свайп или нажатие на ручку. | EN: Reveal the hidden toolbar with a deliberate reverse swipe or by tapping its handle.",
-        "В настройках поиска и навигации появился режим чтения: скрытая панель открывается только нажатием на ручку. | EN: Search and navigation settings now include a reading option to reveal the toolbar only with its handle."
+        "Добавили перевод страниц и выделенного текста с фирменным меню выбора языков. | EN: Added page and selected-text translation with a custom language picker.",
+        "Языковые модели скачиваются отдельно по запросу; перевод выполняется локально. | EN: Language models download on request; translation runs on-device.",
+        "Добавили автоперевод для выбранного сайта и возврат к оригиналу. | EN: Added optional site auto-translation and a return to the original page.",
+        "Превью открытых вкладок теперь формируются в фоне после завершения загрузки страницы. | EN: Tab previews are captured in the background after the page loads.",
+        "В закладках и на Табло отображаются реальные иконки посещённых сайтов с локальным кэшированием. | EN: Bookmarks and Speed Dial show real icons of visited sites with local caching."
       ]
     }
   }
