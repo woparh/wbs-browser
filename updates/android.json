@@ -3,32 +3,32 @@
   "editions": {
     "lite": {
       "packageId": "ru.wopblockstudio.nextandroid.lite",
-      "versionCode": 26,
-      "versionName": "0.1.18-lite",
-      "apkUrl": "https://github.com/woparh/wbs-browser/releases/download/v0.1.18/WBS-Browser-Android-0.1.18-Lite.apk",
-      "sizeBytes": 33724634,
-      "sha256": "1470b44947e456385dd3759df3dc3246e3ad958313c82a564fa95a03c2506928",
+      "versionCode": 27,
+      "versionName": "0.1.19-lite",
+      "apkUrl": "https://github.com/woparh/wbs-browser/releases/download/v0.1.19/WBS-Browser-Android-0.1.19-Lite.apk",
+      "sizeBytes": 33741166,
+      "sha256": "c38aa54d4bde9895f00222ff804d1a5b022d6d814245526817822a90045c328f",
       "changes": [
-        "Улучшили поиск и загрузку реальных иконок сайтов, в том числе в адресной строке, закладках и на Табло. | EN: Improved discovery and loading of real website icons in the address bar, bookmarks and Speed Dial.",
-        "Превью обычных вкладок поддерживают больше адресов; добавлены повторная попытка и увеличенный локальный кэш в памяти. | EN: Tab previews cover more ordinary URLs with bounded retries and a larger memory cache.",
-        "При выделении текста появляется фирменная плашка «Перевести». | EN: Selecting page text shows a custom Translate action.",
-        "Добавили предложение скачать русский и английский для локального перевода и отдельные статусы Google и Firefox. | EN: Added optional Russian/English model setup and separate Google and Firefox download status.",
-        "Загрузка модели сообщает об ошибках подключения и позволяет повторить через настройки расширений. | EN: Model downloads report connection errors and can be retried from extension settings."
+        "Умный выбор языка: русский переводится на английский, иностранный — на русский, язык результата можно сменить. | EN: Smart target language, with a choice after translation.",
+        "Русский и английский подготавливаются в фоне после согласия, с запасным переходом в официальный Google Переводчик. | EN: Background language preparation and an optional Google Translate website fallback.",
+        "Реальные иконки сайтов в адресной строке, закладках и на Табло загружаются с самого сайта и периодически обновляются. | EN: Real first-party icons in the address bar, bookmarks, and Speed Dial refresh periodically.",
+        "Улучшили качество превью и отдельную очередь кадров; по желанию сохраняются зашифрованные превью между запусками, только локально. | EN: Improved real tab previews, with optional encrypted local snapshots across restarts.",
+        "При включённой синхронизации закладок Android проверяет изменения аккаунта каждые 20 секунд в открытом браузере. | EN: When bookmark sync is enabled, Android checks account changes every 20 seconds while open."
       ]
     },
     "gecko": {
       "packageId": "ru.wopblockstudio.nextandroid",
-      "versionCode": 26,
-      "versionName": "0.1.18",
-      "apkUrl": "https://github.com/woparh/wbs-browser/releases/download/v0.1.18/WBS-Browser-Android-0.1.18-GeckoView-arm64.apk",
-      "sizeBytes": 114367804,
-      "sha256": "44656cbc28f7f1aae05a6a57c5b7c177b4949ed52a382046c937847279de1a3d",
+      "versionCode": 27,
+      "versionName": "0.1.19",
+      "apkUrl": "https://github.com/woparh/wbs-browser/releases/download/v0.1.19/WBS-Browser-Android-0.1.19-GeckoView-arm64.apk",
+      "sizeBytes": 114429443,
+      "sha256": "204b1c4b07553302c445b76006bae1a78e63bf5d43e7a68daa183507d322b732",
       "changes": [
-        "Улучшили поиск и загрузку реальных иконок сайтов, в том числе в адресной строке, закладках и на Табло. | EN: Improved discovery and loading of real website icons in the address bar, bookmarks and Speed Dial.",
-        "Превью обычных вкладок поддерживают больше адресов; добавлены повторная попытка и увеличенный локальный кэш в памяти. | EN: Tab previews cover more ordinary URLs with bounded retries and a larger memory cache.",
-        "При выделении текста появляется фирменная плашка «Перевести». | EN: Selecting page text shows a custom Translate action.",
-        "Добавили предложение скачать русский и английский для локального перевода и отдельные статусы Google и Firefox. | EN: Added optional Russian/English model setup and separate Google and Firefox download status.",
-        "Загрузка модели сообщает об ошибках подключения и позволяет повторить через настройки расширений. | EN: Model downloads report connection errors and can be retried from extension settings."
+        "Умный выбор языка: русский переводится на английский, иностранный — на русский, язык результата можно сменить. | EN: Smart target language, with a choice after translation.",
+        "Русский и английский подготавливаются в фоне после согласия, с запасным переходом в официальный Google Переводчик. | EN: Background language preparation and an optional Google Translate website fallback.",
+        "Реальные иконки сайтов в адресной строке, закладках и на Табло загружаются с самого сайта и периодически обновляются. | EN: Real first-party icons in the address bar, bookmarks, and Speed Dial refresh periodically.",
+        "Улучшили качество превью и отдельную очередь кадров; по желанию сохраняются зашифрованные превью между запусками, только локально. | EN: Improved real tab previews, with optional encrypted local snapshots across restarts.",
+        "При включённой синхронизации закладок Android проверяет изменения аккаунта каждые 20 секунд в открытом браузере. | EN: When bookmark sync is enabled, Android checks account changes every 20 seconds while open."
       ]
     }
   }
