@@ -3,28 +3,30 @@
   "editions": {
     "lite": {
       "packageId": "ru.wopblockstudio.nextandroid.lite",
-      "versionCode": 34,
-      "versionName": "0.1.26-lite",
-      "apkUrl": "https://github.com/woparh/wbs-browser/releases/download/v0.1.26/WBS-Browser-Android-0.1.26-Lite.apk",
-      "sizeBytes": 33785312,
-      "sha256": "c2b13967c2240fecf6636f9bf7a9f778dbfdb027a9a54ddadc6e0583654add1c",
+      "versionCode": 35,
+      "versionName": "0.1.27-lite",
+      "apkUrl": "https://github.com/woparh/wbs-browser/releases/download/v0.1.27/WBS-Browser-Android-0.1.27-Lite.apk",
+      "sizeBytes": 33785368,
+      "sha256": "531904882df3f70d5d5d6fbab9f12c2d0b26b6581a2de2fed17278eeb92e2748",
       "changes": [
-        "Восстановлен автоматический канал для новой подписи. | EN: Restored the automatic new-signature update channel.",
-        "Проверка обновлений при запуске и в открытом браузере каждые две минуты. | EN: Checks on launch and every two minutes while open.",
-        "Сохранены контрольные суммы, проверка сертификата, докачка и поддержка компактных патчей. | EN: Kept checksums, certificate verification, resumable downloads and delta support."
+        "Исправлен прогресс загрузки, добавлен показ скорости. | EN: Fixed progress and added transfer speed.",
+        "Оповещение о загрузке в шторке при явном разрешении. | EN: Download notification with permission.",
+        "Открытие готового файла по нажатию или через меню, компактные кнопки. | EN: Open completed files by tap or menu; compact actions.",
+        "Компактный патч GeckoView от версии 0.1.26, проверена точная сборка APK. | EN: Compact GeckoView patch from 0.1.26, exact APK reconstruction verified."
       ]
     },
     "gecko": {
       "packageId": "ru.wopblockstudio.nextandroid",
-      "versionCode": 34,
-      "versionName": "0.1.26",
-      "apkUrl": "https://github.com/woparh/wbs-browser/releases/download/v0.1.26/WBS-Browser-Android-0.1.26-GeckoView-arm64.apk",
-      "sizeBytes": 108252686,
-      "sha256": "d8a41ded62e35376d5e2c34d02612e3b2931700a2213c4a2fb10bd7ed50e992d",
+      "versionCode": 35,
+      "versionName": "0.1.27",
+      "apkUrl": "https://github.com/woparh/wbs-browser/releases/download/v0.1.27/WBS-Browser-Android-0.1.27-GeckoView-arm64.apk",
+      "sizeBytes": 108252742,
+      "sha256": "472e5646b7efbf3985d0077950d9a4d9b1b7caa9533e8485e6d9c9c3ac112648",
       "changes": [
-        "Восстановлен автоматический канал для новой подписи. | EN: Restored the automatic new-signature update channel.",
-        "Проверка обновлений при запуске и в открытом браузере каждые две минуты. | EN: Checks on launch and every two minutes while open.",
-        "Сохранены контрольные суммы, проверка сертификата, докачка и поддержка компактных патчей. | EN: Kept checksums, certificate verification, resumable downloads and delta support."
+        "Исправлен прогресс загрузки, добавлен показ скорости. | EN: Fixed progress and added transfer speed.",
+        "Оповещение о загрузке в шторке при явном разрешении. | EN: Download notification with permission.",
+        "Открытие готового файла по нажатию или через меню, компактные кнопки. | EN: Open completed files by tap or menu; compact actions.",
+        "Компактный патч GeckoView от версии 0.1.26, проверена точная сборка APK. | EN: Compact GeckoView patch from 0.1.26, exact APK reconstruction verified."
       ]
     }
   }
