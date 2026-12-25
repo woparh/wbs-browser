@@ -8,24 +8,25 @@ permissions:
   contents: write
 
 concurrency:
-  group: android-update-metadata
+  group: android-update-metadata-v2
   cancel-in-progress: false
 
 jobs:
   publish:
-    # Public releases only. Never spend private repo runner minutes.
+    # Freeze android.json for the old certificate. Only current-key APKs can advance android-v2.json.
     if: github.repository == 'woparh/wbs-browser' && github.event.repository.private == false
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
           persist-credentials: false
-      - name: Validate published release and advance feed
+      - name: Validate release, certificate and advance new-key feed
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ github.event.release.tag_name }}
+          RELEASE_CERT: d45e6593dee5c2f3670315bb010e07fc1936f230447f0a013056a1d66350359e
         shell: bash
         run: |
           if [[ ! "$RELEASE_TAG" =~ ^v[0-9]{1,5}\.[0-9]{1,5}\.[0-9]{1,5}(-(alpha|beta|rc)\.[0-9]{1,5})?$ ]]; then
@@ -36,10 +37,42 @@ jobs:
             if ! jq -e '.assets | any(.name | startswith("WBS-Browser-Android-"))' "$work/release.json" > /dev/null; then
               printf '%s\n' 'No Android APKs in this release; feed unchanged.'
             else
-              gh release download "$RELEASE_TAG" --repo woparh/wbs-browser --pattern android-update.json --dir "$work"
-              gh api 'repos/woparh/wbs-browser/contents/updates/android.json?ref=main' > "$work/current.json"
+              version="${RELEASE_TAG#v}"
+              lite="WBS-Browser-Android-$version-Lite.apk"
+              gecko="WBS-Browser-Android-$version-GeckoView-arm64.apk"
+              gh release download "$RELEASE_TAG" --repo woparh/wbs-browser --pattern android-update.json --pattern "$lite" --pattern "$gecko" --dir "$work"
+              jq -e '.editions.lite.versionCode >= 34 and .editions.gecko.versionCode >= 34' "$work/android-update.json" > /dev/null
+              apksigner="$(find "${ANDROID_HOME:?Android SDK missing}/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
+              test -x "$apksigner"
+              aapt="$(dirname "$apksigner")/aapt"
+              test -x "$aapt"
+              for edition in lite gecko; do
+                if [[ "$edition" == lite ]]; then
+                  asset="$lite"; package=ru.wopblockstudio.nextandroid.lite; vname="$version-lite"
+                else
+                  asset="$gecko"; package=ru.wopblockstudio.nextandroid; vname="$version"
+                fi
+                expected="$(jq -er --arg e "$edition" '.editions[$e].sha256' "$work/android-update.json")"
+                actual="$(sha256sum "$work/$asset" | cut -d ' ' -f 1)"
+                test "$actual" = "$expected"
+                "$apksigner" verify --print-certs "$work/$asset" > "$work/$edition-cert.txt"
+                test "$(grep -c '^Signer #[0-9][0-9]* certificate SHA-256 digest:' "$work/$edition-cert.txt")" = 1
+                grep -Fx "Signer #1 certificate SHA-256 digest: $RELEASE_CERT" "$work/$edition-cert.txt"
+                badging="$("$aapt" dump badging "$work/$asset" | sed -n '1p')"
+                code="$(jq -er --arg e "$edition" '.editions[$e].versionCode' "$work/android-update.json")"
+                [[ "$badging" == *"name='$package'"* && "$badging" == *"versionCode='$code'"* && "$badging" == *"versionName='$vname'"* ]]
+              done
+              bootstrap=false
+              if gh api 'repos/woparh/wbs-browser/contents/updates/android-v2.json?ref=main' > "$work/current.json" 2> "$work/current.err"; then
+                printf '%s\n' 'Current new-key feed found.'
+              else
+                grep -q 'HTTP 404' "$work/current.err"
+                bootstrap=true
+                gh api 'repos/woparh/wbs-browser/contents/updates/android.json?ref=main' > "$work/current.json"
+              fi
               delta_args=()
               if jq -e '.assets | any(.name == "android-deltas.json")' "$work/release.json" > /dev/null; then
+                test "$bootstrap" = false
                 gh release download "$RELEASE_TAG" --repo woparh/wbs-browser --pattern android-deltas.json --dir "$work"
                 delta_args=(--delta "$work/android-deltas.json")
               fi
@@ -50,7 +83,12 @@ jobs:
               fi
               python3 scripts/publish_android_manifest.py --manifest "$work/android-update.json" --release "$work/release.json" --current-meta "$work/current.json" --output "$work/update.json" "${delta_args[@]}" "${chunk_args[@]}"
               if [[ -f "$work/update.json" ]]; then
-                gh api --method PUT repos/woparh/wbs-browser/contents/updates/android.json --input "$work/update.json" --jq '.commit.sha'
+                if [[ "$bootstrap" == true ]]; then
+                  jq 'del(.sha)' "$work/update.json" > "$work/create.json"
+                  gh api --method PUT repos/woparh/wbs-browser/contents/updates/android-v2.json --input "$work/create.json" --jq '.commit.sha'
+                else
+                  gh api --method PUT repos/woparh/wbs-browser/contents/updates/android-v2.json --input "$work/update.json" --jq '.commit.sha'
+                fi
               fi
             fi
           fi
