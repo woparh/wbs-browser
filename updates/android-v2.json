@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "editions": {
+    "lite": {
+      "packageId": "ru.wopblockstudio.nextandroid.lite",
+      "versionCode": 34,
+      "versionName": "0.1.26-lite",
+      "apkUrl": "https://github.com/woparh/wbs-browser/releases/download/v0.1.26/WBS-Browser-Android-0.1.26-Lite.apk",
+      "sizeBytes": 33785312,
+      "sha256": "c2b13967c2240fecf6636f9bf7a9f778dbfdb027a9a54ddadc6e0583654add1c",
+      "changes": [
+        "Восстановлен автоматический канал для новой подписи. | EN: Restored the automatic new-signature update channel.",
+        "Проверка обновлений при запуске и в открытом браузере каждые две минуты. | EN: Checks on launch and every two minutes while open.",
+        "Сохранены контрольные суммы, проверка сертификата, докачка и поддержка компактных патчей. | EN: Kept checksums, certificate verification, resumable downloads and delta support."
+      ]
+    },
+    "gecko": {
+      "packageId": "ru.wopblockstudio.nextandroid",
+      "versionCode": 34,
+      "versionName": "0.1.26",
+      "apkUrl": "https://github.com/woparh/wbs-browser/releases/download/v0.1.26/WBS-Browser-Android-0.1.26-GeckoView-arm64.apk",
+      "sizeBytes": 108252686,
+      "sha256": "d8a41ded62e35376d5e2c34d02612e3b2931700a2213c4a2fb10bd7ed50e992d",
+      "changes": [
+        "Восстановлен автоматический канал для новой подписи. | EN: Restored the automatic new-signature update channel.",
+        "Проверка обновлений при запуске и в открытом браузере каждые две минуты. | EN: Checks on launch and every two minutes while open.",
+        "Сохранены контрольные суммы, проверка сертификата, докачка и поддержка компактных патчей. | EN: Kept checksums, certificate verification, resumable downloads and delta support."
+      ]
+    }
+  }
+}
