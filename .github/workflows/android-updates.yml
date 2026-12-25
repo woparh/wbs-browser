@@ -42,8 +42,20 @@ jobs:
               gecko="WBS-Browser-Android-$version-GeckoView-arm64.apk"
               gh release download "$RELEASE_TAG" --repo woparh/wbs-browser --pattern android-update.json --pattern "$lite" --pattern "$gecko" --dir "$work"
               jq -e '.editions.lite.versionCode >= 34 and .editions.gecko.versionCode >= 34' "$work/android-update.json" > /dev/null
-              apksigner="$(find "${ANDROID_HOME:?Android SDK missing}/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
+              sdk="${ANDROID_HOME:?Android SDK missing}"
+              apksigner="$sdk/build-tools/35.0.0/apksigner"
+              if [[ ! -x "$apksigner" ]]; then
+                apksigner="$sdk/build-tools/36.0.0/apksigner"
+              fi
+              if [[ ! -x "$apksigner" ]]; then
+                apksigner="$(find "$sdk/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
+              fi
               test -x "$apksigner"
+              if [[ -n "${JAVA_HOME_21_X64:-}" && -x "$JAVA_HOME_21_X64/bin/java" ]]; then
+                export JAVA_HOME="$JAVA_HOME_21_X64"
+                export PATH="$JAVA_HOME/bin:$PATH"
+              fi
+              "$apksigner" version
               aapt="$(dirname "$apksigner")/aapt"
               test -x "$aapt"
               for edition in lite gecko; do
@@ -55,9 +67,12 @@ jobs:
                 expected="$(jq -er --arg e "$edition" '.editions[$e].sha256' "$work/android-update.json")"
                 actual="$(sha256sum "$work/$asset" | cut -d ' ' -f 1)"
                 test "$actual" = "$expected"
-                "$apksigner" verify --print-certs "$work/$asset" > "$work/$edition-cert.txt"
-                test "$(grep -c '^Signer #[0-9][0-9]* certificate SHA-256 digest:' "$work/$edition-cert.txt")" = 1
-                grep -Fx "Signer #1 certificate SHA-256 digest: $RELEASE_CERT" "$work/$edition-cert.txt"
+                "$apksigner" verify --verbose --print-certs "$work/$asset" > "$work/$edition-cert.txt"
+                printf '%s\n' "Verified APK: $edition"
+                grep -Ei 'number of signers|certificate SHA-256 digest' "$work/$edition-cert.txt"
+                grep -Eq '^Number of signers:[[:space:]]*1[[:space:]]*$' "$work/$edition-cert.txt"
+                signer_digests="$(sed -nE 's/^Signer #[0-9]+ certificate SHA-256 digest:[[:space:]]*([0-9A-Fa-f]{64})[[:space:]]*$/\1/p' "$work/$edition-cert.txt" | tr '[:upper:]' '[:lower:]' | sort -u)"
+                test "$signer_digests" = "$RELEASE_CERT"
                 badging="$("$aapt" dump badging "$work/$asset" | sed -n '1p')"
                 code="$(jq -er --arg e "$edition" '.editions[$e].versionCode' "$work/android-update.json")"
                 [[ "$badging" == *"name='$package'"* && "$badging" == *"versionCode='$code'"* && "$badging" == *"versionName='$vname'"* ]]
