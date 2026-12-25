@@ -3,28 +3,28 @@
   "editions": {
     "lite": {
       "packageId": "ru.wopblockstudio.nextandroid.lite",
-      "versionCode": 36,
-      "versionName": "0.1.28-lite",
-      "apkUrl": "https://github.com/woparh/wbs-browser/releases/download/v0.1.28/WBS-Browser-Android-0.1.28-Lite.apk",
-      "sizeBytes": 33785368,
-      "sha256": "568a7f8bf8ccbc4657baef0272c2bdc124da782cd38d6325bf1dcbccf4ffa094",
+      "versionCode": 37,
+      "versionName": "0.1.29-lite",
+      "apkUrl": "https://github.com/woparh/wbs-browser/releases/download/v0.1.29/WBS-Browser-Android-0.1.29-Lite.apk",
+      "sizeBytes": 33789464,
+      "sha256": "85448f259c918b6078de992649670a35b16ff6e13c7481279a1a16ca494e943c",
       "changes": [
-        "Исправлено восстановление обычных вкладок после обновления и перезапуска. | EN: Fixed normal tab restoration after updates and restarts.",
-        "Исправлена синхронизация обычных закладок с параметрами URL. | EN: Fixed sync of ordinary bookmarks with URL parameters.",
-        "GeckoView: компактный патч от 0.1.27, проверена точная сборка APK. | EN: Small patch from 0.1.27; exact APK reconstruction verified."
+        "Компактная анимация перевода между выбранными языками. | EN: Compact animation between selected languages.",
+        "WB строго белые, S фиолетовая на главной и в переводчике. | EN: Pure-white WB and purple S on Home and in translation.",
+        "GeckoView: компактный патч от 0.1.28, точная сборка APK проверена. | EN: Small patch from 0.1.28; exact APK reconstruction verified."
       ]
     },
     "gecko": {
       "packageId": "ru.wopblockstudio.nextandroid",
-      "versionCode": 36,
-      "versionName": "0.1.28",
-      "apkUrl": "https://github.com/woparh/wbs-browser/releases/download/v0.1.28/WBS-Browser-Android-0.1.28-GeckoView-arm64.apk",
-      "sizeBytes": 108252742,
-      "sha256": "0323969a52c004d5106eb1ad2c9905ec736f561a060753bab0d90be5a6a70f03",
+      "versionCode": 37,
+      "versionName": "0.1.29",
+      "apkUrl": "https://github.com/woparh/wbs-browser/releases/download/v0.1.29/WBS-Browser-Android-0.1.29-GeckoView-arm64.apk",
+      "sizeBytes": 108256838,
+      "sha256": "0ff6433fec7fd3ebe11cbba9e9526eb8830cf0283883785f871e100e1929d9bd",
       "changes": [
-        "Исправлено восстановление обычных вкладок после обновления и перезапуска. | EN: Fixed normal tab restoration after updates and restarts.",
-        "Исправлена синхронизация обычных закладок с параметрами URL. | EN: Fixed sync of ordinary bookmarks with URL parameters.",
-        "GeckoView: компактный патч от 0.1.27, проверена точная сборка APK. | EN: Small patch from 0.1.27; exact APK reconstruction verified."
+        "Компактная анимация перевода между выбранными языками. | EN: Compact animation between selected languages.",
+        "WB строго белые, S фиолетовая на главной и в переводчике. | EN: Pure-white WB and purple S on Home and in translation.",
+        "GeckoView: компактный патч от 0.1.28, точная сборка APK проверена. | EN: Small patch from 0.1.28; exact APK reconstruction verified."
       ]
     }
   }
