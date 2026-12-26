@@ -64,6 +64,7 @@ struct BrowserScreen:View {
         .sheet(item:$panel){p in NavigationStack { sheet(p).navigationTitle(title(p)).navigationBarTitleDisplayMode(.inline).toolbar {ToolbarItem(placement:.confirmationAction){Button(m.l("Готово","Done")){panel=nil}}} }.presentationDragIndicator(.visible)}
         .fullScreenCover(isPresented:Binding(get:{!m.state.settings.accepted},set:{_ in})){onboarding}
         .translationPresentation(isPresented:$m.translation,text:m.selectedText)
+        .quickLookPreview($m.savedPage)
         .alert(m.l("Быстрый доступ","Quick access"),isPresented:$editShortcut) {
             TextField(m.l("Название","Name"),text:$shortcutTitle);TextField("https://",text:$shortcutURL)
             Button(m.l("Добавить","Add")) {if let url=Address.web(shortcutURL){m.state.shortcuts.append(Bookmark(url:url.absoluteString,title:shortcutTitle.isEmpty ? url.host ?? "" : shortcutTitle));m.save()}}
@@ -93,6 +94,7 @@ struct BrowserScreen:View {
                     Spacer(minLength:12)
                     if m.state.settings.clock {TimelineView(.periodic(from:.now,by:1)){ctx in VStack(spacing:4){Text(ctx.date,style:.time).font(.system(size:44,weight:.light,design:.rounded)).monospacedDigit();Text(ctx.date,format:.dateTime.weekday(.wide).day().month(.wide)).font(.subheadline)}.foregroundStyle(.white)}}
                     wordmark
+                    if let city=m.state.settings.weatherCity,!city.isEmpty {WeatherCard(city:city)}
                     HStack(spacing:10){Image(systemName:"magnifyingglass").foregroundStyle(.secondary);TextField(m.l("Поиск или адрес","Search or address"),text:$m.address).textInputAutocapitalization(.never).autocorrectionDisabled().focused($addressFocus).submitLabel(.go).onSubmit{submit()};Button{submit()}label:{Image(systemName:"arrow.right.circle.fill").font(.title2).foregroundStyle(accent)}}
                         .padding(14).background(.regularMaterial,in:RoundedRectangle(cornerRadius:23))
                     LazyVGrid(columns:Array(repeating:GridItem(.flexible(),spacing:12),count:max(3,min(6,m.state.settings.columns))),spacing:16) {
@@ -150,6 +152,7 @@ struct BrowserScreen:View {
             Button{panel=nil;m.selection(false)}label:{Label(m.l("Найти выделенный текст","Search selected text"),systemImage:"text.magnifyingglass")}
             Button{panel=nil;m.selection(true)}label:{Label(m.l("Перевести выделенное","Translate selection"),systemImage:"translate")}
             if let raw=m.active?.url,let u=Address.web(raw){ShareLink(item:u){Label(m.l("Поделиться","Share"),systemImage:"square.and.arrow.up")}}
+            if m.active?.isPrivate == false,m.active?.url != nil {Button{panel=nil;m.saveOfflinePDF()}label:{Label(m.l("Сохранить страницу офлайн (PDF)","Save page offline (PDF)"),systemImage:"doc.badge.plus")}}
             Button{panel=nil;hidden=true}label:{Label(m.l("Скрыть панель","Hide controls"),systemImage:"rectangle.expand.vertical")}
         }
         }

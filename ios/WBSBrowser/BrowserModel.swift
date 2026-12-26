@@ -1,6 +1,7 @@
 import SwiftUI
 import WebKit
 import AVFoundation
+import QuickLook
 
 @MainActor final class BrowserModel: ObservableObject {
     @Published var state: BrowserState
@@ -11,6 +12,7 @@ import AVFoundation
     @Published var downloads: [DownloadItem] = []
     @Published var selectedText = ""
     @Published var translation = false
+    @Published var savedPage: URL?
     @Published var views: [UUID: WKWebView] = [:]
     @Published var previews: [UUID: UIImage] = [:]
     private var controllers: [UUID: WebController] = [:]
@@ -140,6 +142,22 @@ import AVFoundation
         if let i=state.bookmarks.firstIndex(where:{$0.url==raw}) {state.bookmarks.remove(at:i); notice=l("Удалено из закладок","Bookmark removed")}
         else {state.bookmarks.append(Bookmark(url:raw,title:active?.title ?? raw));notice=l("Добавлено в закладки","Bookmark added")}
         save(); sound("tap")
+    }
+    func saveOfflinePDF() {
+        guard active?.isPrivate == false, let view=web else {return}
+        let config=WKPDFConfiguration()
+        view.createPDF(configuration:config) { [weak self] result in
+            Task { @MainActor in
+                guard let self else{return}
+                do {
+                    let data=try result.get()
+                    let url=Self.folder().appendingPathComponent("WBS-page-"+String(UUID().uuidString.prefix(8))+".pdf")
+                    try data.write(to:url,options:[.atomic,.completeFileProtectionUntilFirstUserAuthentication])
+                    self.downloads.append(DownloadItem(url:url,status:"Complete"))
+                    self.savedPage=url
+                } catch {self.notice=self.l("Не удалось сохранить страницу","Could not save page")}
+            }
+        }
     }
     func selection(_ translate:Bool) {
         web?.evaluateJavaScript("window.getSelection().toString()") { [weak self] result,_ in

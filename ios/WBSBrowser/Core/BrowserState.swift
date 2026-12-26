@@ -53,6 +53,7 @@ struct Preferences: Codable {
     var wallpaper = true
     var guards = false
     var clock = true
+    var weatherCity: String? = nil
 }
 struct BrowserState: Codable {
     var tabs: [Tab] = [Tab()]
@@ -86,5 +87,26 @@ enum SyncLink {
         if dangerous.contains(where: { decoded.contains($0) }) { return false }
         let keys = Set(["v","t","start","end","list","index","page","sort","order","lang","locale","chapter","id","q","search","tab","category","filter","view","section","ysclid","gclid","yclid","fbclid","ref","source","from"])
         return (c.queryItems ?? []).allSatisfy { keys.contains($0.name.lowercased()) || $0.name.lowercased().hasPrefix("utm_") }
+    }
+}
+
+enum BookmarkHTML {
+    static func escape(_ value:String)->String {
+        value.replacingOccurrences(of:"&",with:"&amp;").replacingOccurrences(of:"<",with:"&lt;").replacingOccurrences(of:">",with:"&gt;").replacingOccurrences(of:"\"",with:"&quot;")
+    }
+    static func unescape(_ value:String)->String {
+        value.replacingOccurrences(of:"&quot;",with:"\"").replacingOccurrences(of:"&lt;",with:"<").replacingOccurrences(of:"&gt;",with:">").replacingOccurrences(of:"&#39;",with:"'").replacingOccurrences(of:"&amp;",with:"&")
+    }
+    static func encode(_ bookmarks:[Bookmark])->String {
+        "<!DOCTYPE NETSCAPE-Bookmark-file-1>\n<META HTTP-EQUIV=\"Content-Type\" CONTENT=\"text/html; charset=UTF-8\">\n<TITLE>WBS Bookmarks</TITLE>\n<H1>Bookmarks</H1>\n<DL><p>\n"+bookmarks.map{"<DT><A HREF=\""+escape($0.url)+"\">"+escape($0.title)+"</A>"}.joined(separator:"\n")+"\n</DL><p>"
+    }
+    static func decode(_ source:String)->[Bookmark] {
+        let pattern = #"<a\b[^>]*\bhref\s*=\s*["']([^"']+)["'][^>]*>(.*?)</a\s*>"#
+        guard let re=try? NSRegularExpression(pattern:pattern,options:[.caseInsensitive,.dotMatchesLineSeparators]) else{return []}
+        return re.matches(in:source,range:NSRange(source.startIndex...,in:source)).prefix(5000).compactMap{match in
+            guard let u=Range(match.range(at:1),in:source),let t=Range(match.range(at:2),in:source),let url=Address.web(unescape(String(source[u]))) else{return nil}
+            let title=unescape(String(source[t]).replacingOccurrences(of:"<[^>]*>",with:"",options:.regularExpression))
+            return Bookmark(url:url.absoluteString,title:title.isEmpty ? url.host ?? "" : title)
+        }
     }
 }

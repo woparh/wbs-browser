@@ -1,6 +1,7 @@
 import SwiftUI
 import WebKit
 import QuickLook
+import UniformTypeIdentifiers
 struct TabPanel:View {
     @EnvironmentObject var m:BrowserModel
     @Environment(\.dismiss) var dismiss
@@ -31,11 +32,30 @@ struct BookmarkPanel:View {
     @Environment(\.dismiss) var dismiss
     @State private var search=""
     @State private var showComputer=false
+    @State private var importing=false
+    @State private var exporting=false
+    @State private var info=""
     var body:some View {
         List {
             Section(m.l("Закладки телефона","Phone bookmarks")){rows("phone")}
             DisclosureGroup(isExpanded:$showComputer){rows("computer")}label:{Label(m.l("Компьютер","Computer"),systemImage:"folder")}
         }.searchable(text:$search)
+            .toolbar {ToolbarItem(placement:.bottomBar) {Menu {Button(m.l("Импорт HTML","Import HTML")){importing=true};Button(m.l("Экспорт HTML","Export HTML")){exporting=true}} label:{Label(m.l("Импорт и экспорт","Import and export"),systemImage:"square.and.arrow.up.on.square")}}}
+            .fileImporter(isPresented:$importing,allowedContentTypes:[.html],allowsMultipleSelection:false){result in
+                do {
+                    guard let u=try result.get().first else{return}
+                    let started=u.startAccessingSecurityScopedResource();defer{if started{u.stopAccessingSecurityScopedResource()}}
+                    guard (try u.resourceValues(forKeys:[.fileSizeKey]).fileSize ?? 0)<5_000_000 else{throw URLError(.dataLengthExceedsMaximum)}
+                    let html=try String(contentsOf:u,encoding:.utf8)
+                    let imported=BookmarkHTML.decode(html)
+                    for b in imported where !m.state.bookmarks.contains(where:{$0.url==b.url && $0.group==b.group}){m.state.bookmarks.append(b)}
+                    m.save();info=m.l("Импорт завершён","Import complete")+": \(imported.count)"
+                }catch{info=m.l("Не удалось импортировать","Import failed")}
+            }
+            .fileExporter(isPresented:$exporting,document:BookmarkDocument(text:BookmarkHTML.encode(m.state.bookmarks)),contentType:.html,defaultFilename:"WBS-bookmarks"){result in
+                if case .failure = result{info=m.l("Не удалось экспортировать","Export failed")}
+            }
+            .alert(m.l("Закладки","Bookmarks"),isPresented:Binding(get:{!info.isEmpty},set:{if !$0{info=""}})){Button("OK"){info=""}}message:{Text(info)}
     }
     @ViewBuilder func rows(_ group:String)->some View {
         ForEach(m.state.bookmarks.filter{$0.group==group && (search.isEmpty || ($0.title+" "+$0.url).localizedCaseInsensitiveContains(search))}){b in
@@ -77,6 +97,8 @@ struct SettingsPanel:View {
                 Picker(m.l("Палитра","Palette"),selection:$m.state.settings.palette){ForEach(Palette.allCases,id:\.self){Text($0.rawValue.capitalized).tag($0)}}
                 Toggle(m.l("Фоновое изображение","Wallpaper"),isOn:$m.state.settings.wallpaper)
                 Toggle(m.l("Часы","Clock"),isOn:$m.state.settings.clock)
+                TextField(m.l("Город для погоды (необязательно)","Weather city (optional)"),text:Binding(get:{m.state.settings.weatherCity ?? ""},set:{m.state.settings.weatherCity=$0}))
+                Text(m.l("Город передаётся Open-Meteo для прогноза. Геолокация не используется.","City is sent to Open-Meteo for weather. No location access.")).font(.caption).foregroundStyle(.secondary)
                 Stepper(m.l("Ярлыков в ряд","Shortcuts per row")+": \(m.state.settings.columns)",value:$m.state.settings.columns,in:3...6)
                 Toggle(m.l("Нижняя панель","Bottom toolbar"),isOn:$m.state.settings.bottomBar)
                 Toggle(m.l("Звуки","Sounds"),isOn:$m.state.settings.sounds)
@@ -119,5 +141,42 @@ struct AccountPanel:View {
         }.task{if a.linked{await a.refresh(m)}}
             .confirmationDialog(m.l("Отправить безопасные ссылки закладок в аккаунт WBS?","Upload eligible bookmark links to WBS?"),isPresented:$confirmUpload){Button(m.l("Отправить","Upload")){Task{await a.upload(m)}}}
             .confirmationDialog(m.l("Отключить аккаунт?","Disconnect account?"),isPresented:$revoke){Button(m.l("Отключить","Disconnect"),role:.destructive){Task{await a.revoke()}}}
+    }
+}
+
+struct BookmarkDocument:FileDocument {
+    static var readableContentTypes:[UTType]{[.html]}
+    var text:String
+    init(text:String){self.text=text}
+    init(configuration:ReadConfiguration)throws{text=String(decoding:configuration.file.regularFileContents ?? Data(),as:UTF8.self)}
+    func fileWrapper(configuration:WriteConfiguration)throws->FileWrapper{FileWrapper(regularFileWithContents:Data(text.utf8))}
+}
+struct WeatherCard:View {
+    @EnvironmentObject var m:BrowserModel
+    let city:String
+    @State private var temperature:String?
+    @State private var place=""
+    @State private var unavailable=false
+    struct Location:Decodable{let name:String;let latitude:Double;let longitude:Double}
+    struct Locations:Decodable{let results:[Location]?}
+    struct Report:Decodable{struct Current:Decodable{let temperature_2m:Double;let weather_code:Int};let current:Current}
+    var body:some View {
+        HStack(spacing:12){Image(systemName:"cloud.sun").font(.title2).foregroundStyle(.white);VStack(alignment:.leading,spacing:4){Text(place.isEmpty ? city:place).lineLimit(1).font(.subheadline.weight(.semibold));Text(unavailable ? m.l("Нет данных","Unavailable"):m.l("Погода","Weather")).font(.caption).foregroundStyle(.secondary)};Spacer();if let temperature{Text(temperature).font(.title2.monospacedDigit())}else if !unavailable{ProgressView()}}
+            .padding(14).foregroundStyle(.white).background(.ultraThinMaterial,in:RoundedRectangle(cornerRadius:20))
+            .task(id:city){await fetch()}
+    }
+    func fetch() async {
+        temperature=nil;unavailable=false;place=""
+        do {
+            try await Task.sleep(for:.milliseconds(350))
+            var u=URLComponents(string:"https://geocoding-api.open-meteo.com/v1/search")!;u.queryItems=[URLQueryItem(name:"name",value:String(city.prefix(100))),URLQueryItem(name:"count",value:"1"),URLQueryItem(name:"language",value:m.state.settings.language)]
+            let config=URLSessionConfiguration.ephemeral;config.httpShouldSetCookies=false;config.timeoutIntervalForRequest=10
+            let session=URLSession(configuration:config,delegate:NoRedirect(),delegateQueue:nil);defer{session.finishTasksAndInvalidate()}
+            let (d,r)=try await session.data(from:u.url!);guard (r as? HTTPURLResponse)?.statusCode==200,let loc=try JSONDecoder().decode(Locations.self,from:d).results?.first else{throw URLError(.badServerResponse)}
+            var weather=URLComponents(string:"https://api.open-meteo.com/v1/forecast")!;weather.queryItems=[URLQueryItem(name:"latitude",value:String(loc.latitude)),URLQueryItem(name:"longitude",value:String(loc.longitude)),URLQueryItem(name:"current",value:"temperature_2m,weather_code")]
+            let (wd,wr)=try await session.data(from:weather.url!);guard (wr as? HTTPURLResponse)?.statusCode==200 else{throw URLError(.badServerResponse)}
+            let result=try JSONDecoder().decode(Report.self,from:wd)
+            if !Task.isCancelled{temperature=String(format:"%.0f°",result.current.temperature_2m);place=loc.name}
+        }catch{if !Task.isCancelled{unavailable=true}}
     }
 }

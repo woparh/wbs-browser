@@ -16,6 +16,13 @@ final class CoreTests: XCTestCase {
         XCTAssertFalse(String(decoding:saved,as:UTF8.self).contains("private.example"))
         XCTAssertEqual(s.persistent().selected,normal.id)
     }
+    func testBookmarkRoundTrip() {
+        let item=Bookmark(url:"https://example.com/?q=a&v=1",title:"A & B")
+        let restored=BookmarkHTML.decode(BookmarkHTML.encode([item]))
+        XCTAssertEqual(restored.first?.title,item.title)
+        XCTAssertEqual(restored.first?.url,item.url)
+        XCTAssertTrue(BookmarkHTML.decode("<A HREF=\"javascript:alert(1)\">bad</A>").isEmpty)
+    }
     func testSync() {
         XCTAssertTrue(SyncLink.allowed("https://www.youtube.com/watch?v=abc"))
         XCTAssertFalse(SyncLink.allowed("http://example.com/"))
