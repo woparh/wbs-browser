@@ -35,7 +35,7 @@ jobs:
       LITE_SHA: ${{ inputs.lite_sha256 }}
       GECKO_SHA: ${{ inputs.gecko_sha256 }}
       RELEASE_CERT: d45e6593dee5c2f3670315bb010e07fc1936f230447f0a013056a1d66350359e
-      WORK: ${{ runner.temp }}/wbs-sign
+      WORK: /tmp/wbs-sign-${{ github.run_id }}
     steps:
       - name: Validate draft and unsigned APKs
         env:
