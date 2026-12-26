@@ -6,7 +6,7 @@
 
 A WopBlockStudio browser with an original Liquid Glass interface. Two Android editions are available in open beta. Windows is developed separately and has not been released.
 
-![Android](https://img.shields.io/badge/Android-8.0%2B-3ddc84?style=flat-square) ![Status](https://img.shields.io/badge/Beta-0.1.31%20%7C%20Android-8b78ff?style=flat-square) ![Windows](https://img.shields.io/badge/Windows-In%20development-64748b?style=flat-square)
+![Android](https://img.shields.io/badge/Android-8.0%2B-3ddc84?style=flat-square) ![Status](https://img.shields.io/badge/Beta-0.1.32%20%7C%20Android-8b78ff?style=flat-square) ![Windows](https://img.shields.io/badge/Windows-In%20development-64748b?style=flat-square)
 
 [Русский](README.md) · **English** · [Releases](https://github.com/woparh/wbs-browser/releases) · [License](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
@@ -14,20 +14,20 @@ A WopBlockStudio browser with an original Liquid Glass interface. Two Android ed
 
 ## Android open beta
 
-**Join the WBS Browser beta.** Two signed 0.1.31 builds are available. No account is required for ordinary browsing or beta participation. Test builds may contain bugs; help us find them before a stable release.
+**Join the WBS Browser beta.** Two signed 0.1.32 builds are available. No account is required for ordinary browsing or beta participation. Test builds may contain bugs; help us find them before a stable release.
 
 [Download the beta](#downloads) · [What to test](#help-test-wbs-browser) · [Report an issue](https://github.com/woparh/wbs-browser/issues/new/choose) · [WBS community](https://t.me/wopblockstudio_chat)
 
 ## Downloads
 
-Current download version: **[0.1.31](https://github.com/woparh/wbs-browser/releases/tag/v0.1.31)**.
+Current download version: **[0.1.32](https://github.com/woparh/wbs-browser/releases/tag/v0.1.32)**.
 
 | Edition | Rendering engine | APK size | Download |
 | --- | --- | ---: | --- |
-| Lite | Android system WebView | 33.80 MB | [Lite APK](https://github.com/woparh/wbs-browser/releases/download/v0.1.31/WBS-Browser-Android-0.1.31-Lite.apk) |
-| GeckoView | Bundled Mozilla engine, ARM64 | 108.26 MB | [GeckoView APK](https://github.com/woparh/wbs-browser/releases/download/v0.1.31/WBS-Browser-Android-0.1.31-GeckoView-arm64.apk) |
+| Lite | Android system WebView | 33.84 MB | [Lite APK](https://github.com/woparh/wbs-browser/releases/download/v0.1.32/WBS-Browser-Android-0.1.32-Lite.apk) |
+| GeckoView | Bundled Mozilla engine, ARM64 | 108.31 MB | [GeckoView APK](https://github.com/woparh/wbs-browser/releases/download/v0.1.32/WBS-Browser-Android-0.1.32-GeckoView-arm64.apk) |
 
-Both editions are named WBS Browser and share an interface, but use separate application IDs and different engines. GeckoView 0.1.30 can update through the built-in updater with a 3.34 MB patch from a matching base. Download the full APK for a first-time installation.
+Both editions are named WBS Browser and share an interface, but use separate application IDs and different engines. GeckoView 0.1.31 can update through the built-in updater with a 3.39 MB patch from a matching base. Download the full APK for a first-time installation.
 
 > [!WARNING]
 > This is a test release, not a stable version. Google developer verification has not been completed, so Play Protect may warn about or block installation. Download APKs only from official releases, verify SHA-256 and keep system protection enabled.
@@ -60,7 +60,13 @@ Both editions are named WBS Browser and share an interface, but use separate app
 - **Media player.** Control supported media sessions. Background playback and fullscreen depend on the website and Android. Picture-in-picture is temporarily disabled in 0.1.15 after a real-device playback issue.
 - **Updates.** Foreground GitHub checks, compact updates from a matching base, hash and signature validation, and Android installation confirmation. Missing or damaged download blocks may be retried.
 
-## What's new in 0.1.31
+## What's new in 0.1.32
+
+- Better retention of open pages when internet connectivity drops and recovery after renderer failure.
+- Lite can use the local cache when offline.
+- GeckoView: compact update from 0.1.31, about 3.39 MB.
+
+### Previous release: 0.1.31
 
 - Translation errors now show a compact red WBS notification with a warning icon and a Details button, without shifting the web page.
 - Safe error codes and retry options help diagnose translation failures. Model-readiness failures get one bounded retry with existing network permission.
@@ -95,13 +101,14 @@ Fixed a crash when submitting a Home search, choosing suggestions or opening sho
 
 ## Verification and limitations
 
-Both 0.1.31 editions were built and signed with the current certificate. 22 translation failure logic checks, 40 feedback integration checks, 43 previous-release source checks and 52 session/sync regression checks passed. GitHub hashes, byte-for-byte GeckoView APK reconstruction from 0.1.30 and the automatic feed were verified. The signed Lite 0.1.31 APK was additionally installed and launched in a clean Android 15 x86_64 emulator; first-run and Home screens were confirmed. The new warning UI and the actual translation failure have not been verified on a physical phone yet. On an earlier release, the owner confirmed bookmarks, avatar and translation; two-way editing/deletion sync still requires verification. Windows synchronization requires a compatible desktop build, which has not been publicly released.
+Both 0.1.32 editions use the same signing certificate as 0.1.31. APK integrity and exact GeckoView reconstruction from the compact patch were verified. Offline page behavior on a physical Android device still needs testing; uncached or non-cacheable pages may remain unavailable without a connection. Two-way bookmark editing/deletion also needs further device testing. A compatible desktop build has not yet been published.
 
 ## Help test WBS Browser
 
 The open beta is for real Android devices. Choose Lite or GeckoView and try:
 
 - **Navigation:** search, back navigation, links from messaging apps and ordinary or problematic websites.
+- **Offline pages:** open a previously visited page, disable the connection, switch tabs and try reopening the page after restart.
 - **Tabs and data:** opening, pinning, closing, restoration after restart and update; bookmarks, avatar and additions/deletions across two devices.
 - **Translation:** Russian ↔ English, short-word detection, language changes, model downloads over Wi-Fi and authorized mobile data, and retry after errors.
 - **Downloads:** regular files and APKs, opening from the list or menu, and Android notifications.
@@ -109,7 +116,7 @@ The open beta is for real Android devices. Choose Lite or GeckoView and try:
 
 Include the browser version and edition, phone model, Android version, reproduction steps and expected result. Attach a screenshot without personal data or local diagnostics from Settings → About. Do not send passwords, cookies or private URLs.
 
-[Report an issue on GitHub](https://github.com/woparh/wbs-browser/issues/new/choose) · [WopBlockStudio community](https://t.me/wopblockstudio_chat) · [Download beta 0.1.31](https://github.com/woparh/wbs-browser/releases/tag/v0.1.31).
+[Report an issue on GitHub](https://github.com/woparh/wbs-browser/issues/new/choose) · [WopBlockStudio community](https://t.me/wopblockstudio_chat) · [Download beta 0.1.32](https://github.com/woparh/wbs-browser/releases/tag/v0.1.32).
 
 ## Installation and help
 
