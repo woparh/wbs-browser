@@ -33,6 +33,7 @@ struct Bookmark: Codable, Identifiable, Equatable {
     var url: String
     var title: String
     var group = "phone"
+    var accountOrigin: String? = nil
 }
 struct Visit: Codable, Identifiable {
     var id = UUID()
@@ -108,5 +109,54 @@ enum BookmarkHTML {
             let title=unescape(String(source[t]).replacingOccurrences(of:"<[^>]*>",with:"",options:.regularExpression))
             return Bookmark(url:url.absoluteString,title:title.isEmpty ? url.host ?? "" : title)
         }
+    }
+}
+
+struct BookmarkIdentity: Codable, Hashable {
+    let url:String
+    let group:String
+    init(_ bookmark:Bookmark){url=bookmark.url;group=bookmark.group}
+}
+struct SyncBaseline:Codable {
+    var revision:Int64
+    var rows:[Bookmark]
+}
+struct BookmarkDelta {
+    var upsert:[Bookmark]
+    var remove:[BookmarkIdentity]
+}
+enum BookmarkSyncPlanner {
+    static func plan(local:[Bookmark], baseline:SyncBaseline?, origin:String) -> BookmarkDelta {
+        let eligible=local.filter{($0.accountOrigin==nil || $0.accountOrigin==origin) && SyncLink.allowed($0.url) && ["phone","computer"].contains($0.group)}
+        let old=baseline?.rows ?? []
+        let keys=Set(eligible.map(BookmarkIdentity.init))
+        let previous=Dictionary(old.map{(BookmarkIdentity($0),$0)},uniquingKeysWith:{a,_ in a})
+        var seen=Set<BookmarkIdentity>()
+        let upsert=eligible.filter { item in
+            let key=BookmarkIdentity(item)
+            guard seen.insert(key).inserted else{return false}
+            if let prior=previous[key]{return prior.title != item.title}
+            return item.group=="phone" && item.accountOrigin==nil
+        }
+        let remove=old.map(BookmarkIdentity.init).filter{!keys.contains($0)}
+        return BookmarkDelta(upsert:upsert,remove:remove)
+    }
+    static func merged(local:[Bookmark], remote:[Bookmark], baseline:SyncBaseline?, origin:String)->[Bookmark] {
+        let remoteKeys=Set(remote.map(BookmarkIdentity.init))
+        let oldKeys=Set((baseline?.rows ?? []).map(BookmarkIdentity.init))
+        var result=local.filter {item in
+            let key=BookmarkIdentity(item)
+            // Delete only records owned by this connection which previously existed on the server.
+            return item.accountOrigin != origin || !oldKeys.contains(key) || remoteKeys.contains(key)
+        }
+        for item in remote where SyncLink.allowed(item.url) && ["phone","computer"].contains(item.group) {
+            let key=BookmarkIdentity(item)
+            if let i=result.firstIndex(where:{BookmarkIdentity($0)==key && ($0.accountOrigin==nil || $0.accountOrigin==origin)}) {
+                result[i].title=item.title; result[i].accountOrigin=origin
+            } else {
+                var copy=item;copy.accountOrigin=origin;result.append(copy)
+            }
+        }
+        return result
     }
 }

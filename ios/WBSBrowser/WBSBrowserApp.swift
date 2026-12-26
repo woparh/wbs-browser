@@ -14,6 +14,13 @@ import QuickLook
                 .preferredColorScheme(model.state.settings.appearance=="dark" ? .dark : model.state.settings.appearance=="light" ? .light : nil)
                 .onOpenURL { url in if Address.web(url.absoluteString) != nil { model.newTab(url:url) } }
                 .onChange(of:phase) { _,value in if value != .active {model.save()} }
+                .task(id:phase) {
+                    guard phase == .active else{return}
+                    while !Task.isCancelled {
+                        await account.sync(model)
+                        try? await Task.sleep(for:.seconds(60))
+                    }
+                }
         }
     }
 }

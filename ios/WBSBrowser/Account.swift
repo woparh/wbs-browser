@@ -1,5 +1,6 @@
 import Foundation
 import Security
+import CryptoKit
 import SwiftUI
 
 struct PairTicket: Decodable { let scope:String; let pair_id:String; let code:String; let expires_in:Int; let confirm_url:String }
@@ -16,6 +17,9 @@ final class NoRedirect:NSObject,URLSessionTaskDelegate {
     @Published var linked=false
     @Published var avatar:UIImage?
     @Published var busy=false
+    @Published var automatic=false
+    private var baseline:SyncBaseline?
+    private var origin:String? {token.map{SHA256.hash(data:Data($0.utf8)).map{String(format:"%02x",$0)}.joined()}}
     private var secret:String?
     private var token:String?
     private let session:URLSession
@@ -27,6 +31,7 @@ final class NoRedirect:NSObject,URLSessionTaskDelegate {
         let q:[String:Any]=[kSecClass as String:kSecClassGenericPassword,kSecAttrService as String:key,kSecReturnData as String:true,kSecMatchLimit as String:kSecMatchLimitOne]
         var result:CFTypeRef?
         if SecItemCopyMatching(q as CFDictionary,&result)==errSecSuccess,let d=result as? Data {token=String(data:d,encoding:.utf8); linked=token != nil}
+        if let origin {automatic=UserDefaults.standard.bool(forKey:"WBS-sync-enabled-"+origin);if let data=UserDefaults.standard.data(forKey:"WBS-sync-baseline-"+origin){baseline=try? JSONDecoder().decode(SyncBaseline.self,from:data)}}
     }
     private func request(_ path:String,method:String="GET",body:Data?=nil,authorized:Bool=false) async throws ->(Int,Data) {
         var r=URLRequest(url:base.appendingPathComponent(path));r.httpMethod=method;r.httpBody=body
@@ -78,9 +83,10 @@ final class NoRedirect:NSObject,URLSessionTaskDelegate {
             guard status2==200 else{throw URLError(.badServerResponse)}
             let list=try JSONDecoder().decode(RemoteList.self,from:data2);guard list.scope=="bookmarks",list.bookmarks.count<=200 else{throw URLError(.badServerResponse)}
             // Import is non-destructive; changes are never uploaded automatically without consent.
+            guard let origin else{throw URLError(.userAuthenticationRequired)}
             for b in list.bookmarks where ["phone","computer"].contains(b.group) && SyncLink.allowed(b.url) {
-                if !model.state.bookmarks.contains(where:{$0.url==b.url && $0.group==b.group}) {
-                    model.state.bookmarks.append(Bookmark(url:b.url,title:b.title,group:b.group))
+                if !model.state.bookmarks.contains(where:{$0.url==b.url && $0.group==b.group && ($0.accountOrigin==nil || $0.accountOrigin==origin)}) {
+                    model.state.bookmarks.append(Bookmark(url:b.url,title:b.title,group:b.group,accountOrigin:origin))
                 }
             }
             model.save();message="Закладки получены / Bookmarks imported"
@@ -93,7 +99,7 @@ final class NoRedirect:NSObject,URLSessionTaskDelegate {
             guard status==200 else{throw URLError(.badServerResponse)}
             let list=try JSONDecoder().decode(RemoteList.self,from:data)
             guard list.scope=="bookmarks" else{throw URLError(.badServerResponse)}
-            let rows=model.state.bookmarks.filter{$0.group=="phone" && SyncLink.allowed($0.url)}.prefix(200).map{RemoteBookmark(url:$0.url,title:String($0.title.prefix(250)),group:"phone")}
+            let rows=model.state.bookmarks.filter{$0.group=="phone" && ($0.accountOrigin==nil || $0.accountOrigin==origin) && SyncLink.allowed($0.url)}.prefix(200).map{RemoteBookmark(url:$0.url,title:String($0.title.prefix(250)),group:"phone")}
             struct Change:Encodable {let revision:Int64;let upsert:[RemoteBookmark];let remove:[RemoteBookmark]}
             let body=try JSONEncoder().encode(Change(revision:list.revision,upsert:rows,remove:[]))
             let (code,_)=try await request("bookmarks/",method:"PUT",body:body,authorized:true)
@@ -101,13 +107,49 @@ final class NoRedirect:NSObject,URLSessionTaskDelegate {
             message="Закладки отправлены / Bookmarks uploaded"
         }catch{message="Не удалось отправить. Закладки сохранены / Upload failed; local bookmarks kept"}
     }
+    func enableAutomatic(_ enabled:Bool) {
+        guard let origin else{return}
+        automatic=enabled
+        UserDefaults.standard.set(enabled,forKey:"WBS-sync-enabled-"+origin)
+    }
+    func sync(_ model:BrowserModel) async {
+        guard linked,automatic,!busy,let origin else{return}
+        busy=true;defer{busy=false}
+        do{
+            let (code,data)=try await request("bookmarks/",authorized:true)
+            guard code==200 else{throw URLError(.badServerResponse)}
+            var list=try JSONDecoder().decode(RemoteList.self,from:data)
+            guard list.scope=="bookmarks",list.bookmarks.count<=200,list.revision >= (baseline?.revision ?? 0) else{throw URLError(.badServerResponse)}
+            let local=model.state.bookmarks
+            let changes=BookmarkSyncPlanner.plan(local:local,baseline:baseline,origin:origin)
+            if !changes.remove.isEmpty || !changes.upsert.isEmpty {
+                struct Mutation:Encodable {let revision:Int64;let upsert:[RemoteBookmark];let remove:[BookmarkIdentity]}
+                let rows=changes.upsert.map{RemoteBookmark(url:$0.url,title:String($0.title.prefix(250)),group:$0.group)}
+                guard rows.count<=200,changes.remove.count<=200 else{throw URLError(.dataLengthExceedsMaximum)}
+                let body=try JSONEncoder().encode(Mutation(revision:list.revision,upsert:rows,remove:changes.remove))
+                let (status,result)=try await request("bookmarks/",method:"PUT",body:body,authorized:true)
+                if status==409{message="Конфликт синхронизации, повторим / Sync conflict; retrying";return}
+                guard status==200 else{throw URLError(.badServerResponse)}
+                list=try JSONDecoder().decode(RemoteList.self,from:result)
+                guard list.scope=="bookmarks",list.bookmarks.count<=200,list.revision >= (baseline?.revision ?? 0) else{throw URLError(.badServerResponse)}
+            }
+            // Do not rewrite local edits made during an in-flight network request.
+            guard model.state.bookmarks==local else{return}
+            let remote=list.bookmarks.filter{SyncLink.allowed($0.url) && ["phone","computer"].contains($0.group)}.map{Bookmark(url:$0.url,title:$0.title,group:$0.group,accountOrigin:origin)}
+            model.state.bookmarks=BookmarkSyncPlanner.merged(local:local,remote:remote,baseline:baseline,origin:origin)
+            baseline=SyncBaseline(revision:list.revision,rows:remote)
+            if let baseline,let bytes=try? JSONEncoder().encode(baseline){UserDefaults.standard.set(bytes,forKey:"WBS-sync-baseline-"+origin)}
+            model.save();message="Синхронизировано / Synced"
+        }catch{message="Синхронизация недоступна, закладки сохранены / Sync unavailable; bookmarks kept"}
+    }
     func revoke() async {
         guard linked,!busy else{return};busy=true;defer{busy=false}
         do{
             let (status,_)=try await request("bookmarks/revoke/",method:"POST",body:Data("{}".utf8),authorized:true)
             guard (200...299).contains(status) else{throw URLError(.badServerResponse)}
             SecItemDelete([kSecClass as String:kSecClassGenericPassword,kSecAttrService as String:key] as CFDictionary)
-            linked=false;token=nil;nickname="";avatar=nil;message=""
+            if let origin {UserDefaults.standard.removeObject(forKey:"WBS-sync-enabled-"+origin);UserDefaults.standard.removeObject(forKey:"WBS-sync-baseline-"+origin)}
+            automatic=false;baseline=nil;linked=false;token=nil;nickname="";avatar=nil;message=""
         }catch{message="Не удалось отключить / Disconnect failed"}
     }
 }

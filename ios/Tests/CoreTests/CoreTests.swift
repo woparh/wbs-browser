@@ -23,6 +23,16 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(restored.first?.url,item.url)
         XCTAssertTrue(BookmarkHTML.decode("<A HREF=\"javascript:alert(1)\">bad</A>").isEmpty)
     }
+    func testSyncDeltaAndIsolation() {
+        let live=Bookmark(url:"https://example.com/a",title:"A",accountOrigin:"account-A")
+        let foreign=Bookmark(url:"https://example.com/b",title:"B",accountOrigin:"account-B")
+        let fresh=Bookmark(url:"https://example.com/c",title:"C")
+        let baseline=SyncBaseline(revision:2,rows:[live])
+        let delta=BookmarkSyncPlanner.plan(local:[foreign,fresh],baseline:baseline,origin:"account-A")
+        XCTAssertEqual(delta.remove,[BookmarkIdentity(live)])
+        XCTAssertEqual(delta.upsert,[fresh])
+        XCTAssertEqual(BookmarkSyncPlanner.merged(local:[live,foreign],remote:[],baseline:baseline,origin:"account-A"),[foreign])
+    }
     func testSync() {
         XCTAssertTrue(SyncLink.allowed("https://www.youtube.com/watch?v=abc"))
         XCTAssertFalse(SyncLink.allowed("http://example.com/"))

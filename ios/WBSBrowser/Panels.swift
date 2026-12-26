@@ -125,11 +125,13 @@ struct AccountPanel:View {
     @EnvironmentObject var a:Account
     @State private var confirmUpload=false
     @State private var revoke=false
+    @State private var enableSync=false
     var body:some View {
         Form {
             Section{Text(m.l("Синхронизация только закладок. История, вкладки, пароли и cookies не отправляются.","Bookmarks only. History, tabs, passwords and cookies are not uploaded."))}
             if a.linked {
                 Section{if !a.nickname.isEmpty{Text(a.nickname).font(.headline)}
+                    Toggle(m.l("Автоматическая синхронизация","Automatic sync"),isOn:Binding(get:{a.automatic},set:{enabled in if enabled{enableSync=true}else{a.enableAutomatic(false)}}))
                     Button(m.l("Получить закладки","Import bookmarks")){Task{await a.refresh(m)}}
                     Button(m.l("Отправить закладки телефона","Upload phone bookmarks")){confirmUpload=true}
                     Button(m.l("Отключить аккаунт","Disconnect"),role:.destructive){revoke=true}
@@ -139,6 +141,7 @@ struct AccountPanel:View {
             }else{Button(m.l("Привязать WBS аккаунт","Connect WBS account")){Task{await a.begin()}}}
             if a.busy{ProgressView()};if !a.message.isEmpty{Text(a.message).font(.caption)}
         }.task{if a.linked{await a.refresh(m)}}
+            .confirmationDialog(m.l("Синхронизировать добавления и удаления закладок между устройствами?","Sync bookmark additions and removals between devices?"),isPresented:$enableSync){Button(m.l("Включить","Enable")){a.enableAutomatic(true);Task{await a.sync(m)}}}
             .confirmationDialog(m.l("Отправить безопасные ссылки закладок в аккаунт WBS?","Upload eligible bookmark links to WBS?"),isPresented:$confirmUpload){Button(m.l("Отправить","Upload")){Task{await a.upload(m)}}}
             .confirmationDialog(m.l("Отключить аккаунт?","Disconnect account?"),isPresented:$revoke){Button(m.l("Отключить","Disconnect"),role:.destructive){Task{await a.revoke()}}}
     }
