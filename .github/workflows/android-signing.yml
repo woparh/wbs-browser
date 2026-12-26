@@ -1,0 +1,89 @@
+name: Sign Android release candidate
+"on":
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing draft release tag (vX.Y.Z)
+        required: true
+        type: string
+      code:
+        description: Expected Android versionCode
+        required: true
+        type: string
+      lite_sha256:
+        description: SHA-256 of exact unsigned Lite APK
+        required: true
+        type: string
+      gecko_sha256:
+        description: SHA-256 of exact unsigned Gecko APK
+        required: true
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: android-release-signing
+  cancel-in-progress: false
+jobs:
+  sign:
+    if: github.repository == 'woparh/wbs-browser' && github.ref == 'refs/heads/main' && github.actor == 'woparh'
+    environment: android-signing
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TAG: ${{ inputs.tag }}
+      CODE: ${{ inputs.code }}
+      LITE_SHA: ${{ inputs.lite_sha256 }}
+      GECKO_SHA: ${{ inputs.gecko_sha256 }}
+      RELEASE_CERT: d45e6593dee5c2f3670315bb010e07fc1936f230447f0a013056a1d66350359e
+      WORK: ${{ runner.temp }}/wbs-sign
+    steps:
+      - name: Validate draft and unsigned APKs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          [[ "$TAG" =~ ^v[0-9]{1,5}\.[0-9]{1,5}\.[0-9]{1,5}$ ]]
+          [[ "$CODE" =~ ^[0-9]{1,9}$ && "$LITE_SHA" =~ ^[a-f0-9]{64}$ && "$GECKO_SHA" =~ ^[a-f0-9]{64}$ ]]
+          mkdir -m 700 "$WORK"
+          gh release view "$TAG" --repo woparh/wbs-browser --json isDraft,tagName | jq -e --arg tag "$TAG" '.isDraft and .tagName == $tag' >/dev/null
+          gh release download "$TAG" --repo woparh/wbs-browser --pattern WBS-Unsigned-Lite.apk --pattern WBS-Unsigned-Gecko.apk --dir "$WORK"
+          printf '%s  %s\n' "$LITE_SHA" "$WORK/WBS-Unsigned-Lite.apk" "$GECKO_SHA" "$WORK/WBS-Unsigned-Gecko.apk" | sha256sum --check
+          tools="$ANDROID_HOME/build-tools/35.0.0"
+          test -x "$tools/apksigner" && test -x "$tools/aapt"
+          for edition in Lite Gecko; do
+            case "$edition" in Lite) package=ru.wopblockstudio.nextandroid.lite; vname="${TAG#v}-lite";; Gecko) package=ru.wopblockstudio.nextandroid; vname="${TAG#v}";; esac
+            badging="$("$tools/aapt" dump badging "$WORK/WBS-Unsigned-$edition.apk" | sed -n '1p')"
+            [[ "$badging" == *"name='$package'"* && "$badging" == *"versionCode='$CODE'"* && "$badging" == *"versionName='$vname'"* ]]
+          done
+      - name: Sign and verify exact candidates
+        env:
+          WBS_PFX_BASE64: ${{ secrets.WBS_ANDROID_PFX_BASE64 }}
+          WBS_PFX_PASSWORD: ${{ secrets.WBS_ANDROID_PFX_PASSWORD }}
+        shell: bash
+        run: |
+          test -n "$WBS_PFX_BASE64" && test -n "$WBS_PFX_PASSWORD"
+          umask 077
+          pfx="$WORK/signing.pfx"
+          trap 'rm -f -- "$pfx"' EXIT
+          printf '%s' "$WBS_PFX_BASE64" | base64 --decode > "$pfx"
+          printf '%s  %s\n' 160536fd9b2d9dd5fd9494a62b49d29753c945437c18a4447087ecb5ba0183c5 "$pfx" | sha256sum --check
+          tools="$ANDROID_HOME/build-tools/35.0.0"
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          version="${TAG#v}"
+          for edition in Lite Gecko; do
+            case "$edition" in Lite) suffix=Lite;; Gecko) suffix=GeckoView-arm64;; esac
+            out="$WORK/WBS-Browser-Android-$version-$suffix.apk"
+            "$tools/apksigner" sign --ks "$pfx" --ks-type PKCS12 --ks-pass env:WBS_PFX_PASSWORD --key-pass env:WBS_PFX_PASSWORD --v4-signing-enabled false --out "$out" "$WORK/WBS-Unsigned-$edition.apk"
+            "$tools/apksigner" verify --verbose --print-certs "$out" > "$WORK/$edition-cert.txt"
+            grep -Eq '^Number of signers:[[:space:]]*1[[:space:]]*$' "$WORK/$edition-cert.txt"
+            grep -Fx "Signer #1 certificate SHA-256 digest: $RELEASE_CERT" "$WORK/$edition-cert.txt"
+            sha256sum "$out"
+          done
+      - name: Upload signed APKs to the same draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          gh release view "$TAG" --repo woparh/wbs-browser --json isDraft,tagName | jq -e --arg tag "$TAG" '.isDraft and .tagName == $tag' >/dev/null
+          gh release upload "$TAG" --repo woparh/wbs-browser "$WORK/WBS-Browser-Android-${TAG#v}-Lite.apk" "$WORK/WBS-Browser-Android-${TAG#v}-GeckoView-arm64.apk"
