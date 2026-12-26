@@ -29,7 +29,12 @@ jobs:
           sleep 5
           xcrun simctl io "$DEVICE" screenshot "$RUNNER_TEMP/wbs-output/first-launch.png"
           ditto -c -k --keepParent "$APP" "$RUNNER_TEMP/wbs-output/WBSBrowser-simulator.zip"
+          echo "WBS_SIMULATOR=$DEVICE" >> "$GITHUB_ENV"
+      - name: Exercise tabs, settings and restart on simulator
+        run: |
+          xcodebuild -project ios/WBSBrowser.xcodeproj -scheme WBSBrowser -configuration Debug -destination "id=$WBS_SIMULATOR" -derivedDataPath "$RUNNER_TEMP/wbs-build" -resultBundlePath "$RUNNER_TEMP/wbs-output/BrowserUITests.xcresult" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO test
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: WBS-Browser-iOS-simulator
           path: ${{ runner.temp }}/wbs-output
