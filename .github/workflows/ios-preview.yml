@@ -1,0 +1,35 @@
+name: iOS preview
+on:
+  push:
+    paths:
+      - 'ios/**'
+      - '.github/workflows/ios-preview.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  simulator:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test browser core
+        run: swift test --package-path ios
+      - name: Build unsigned simulator app
+        run: xcodebuild -project ios/WBSBrowser.xcodeproj -scheme WBSBrowser -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/wbs-build" CODE_SIGNING_ALLOWED=NO build
+      - name: Launch on iPhone simulator
+        run: |
+          DEVICE=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; print(next(d["udid"] for ds in json.load(sys.stdin)["devices"].values() for d in ds if d["name"].startswith("iPhone")))')
+          xcrun simctl boot "$DEVICE"
+          xcrun simctl bootstatus "$DEVICE" -b
+          APP="$RUNNER_TEMP/wbs-build/Build/Products/Debug-iphonesimulator/WBSBrowser.app"
+          xcrun simctl install "$DEVICE" "$APP"
+          xcrun simctl launch "$DEVICE" ru.wopblockstudio.browser.ios
+          mkdir -p "$RUNNER_TEMP/wbs-output"
+          sleep 5
+          xcrun simctl io "$DEVICE" screenshot "$RUNNER_TEMP/wbs-output/first-launch.png"
+          ditto -c -k --keepParent "$APP" "$RUNNER_TEMP/wbs-output/WBSBrowser-simulator.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WBS-Browser-iOS-simulator
+          path: ${{ runner.temp }}/wbs-output
