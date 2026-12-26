@@ -3,28 +3,28 @@
   "editions": {
     "lite": {
       "packageId": "ru.wopblockstudio.nextandroid.lite",
-      "versionCode": 39,
-      "versionName": "0.1.31-lite",
-      "apkUrl": "https://github.com/woparh/wbs-browser/releases/download/v0.1.31/WBS-Browser-Android-0.1.31-Lite.apk",
-      "sizeBytes": 33801752,
-      "sha256": "8bb644bc3a879bd6c0e1ff72576c4b030c54288fdfc126892bfc62d45fe470f2",
+      "versionCode": 40,
+      "versionName": "0.1.32-lite",
+      "apkUrl": "https://github.com/woparh/wbs-browser/releases/download/v0.1.32/WBS-Browser-Android-0.1.32-Lite.apk",
+      "sizeBytes": 33842911,
+      "sha256": "38e838bced52bb7b2cdce0fd20859269b24c3e6415c3ef85b63e77b2c90058d1",
       "changes": [
-        "Красные предупреждения с SVG и стабильным положением без сдвига сайта. | EN: Red SVG warnings in a stable overlay without page shifts.",
-        "Подробности ошибки перевода, безопасный код, повтор и смена языка. | EN: Translation error details, safe code, retry and language change.",
-        "GeckoView: компактный патч от 0.1.30. | EN: Small patch from 0.1.30."
+        "Улучшено сохранение открытых страниц при обрыве связи. | EN: Better retention of open pages when the connection drops.",
+        "Вкладки восстанавливаются после сбоя движка без удаления страницы. | EN: Tabs recover from renderer failures without being removed.",
+        "Lite: используется локальный кеш при отсутствии сети. | EN: Lite uses the local cache when offline."
       ]
     },
     "gecko": {
       "packageId": "ru.wopblockstudio.nextandroid",
-      "versionCode": 39,
-      "versionName": "0.1.31",
-      "apkUrl": "https://github.com/woparh/wbs-browser/releases/download/v0.1.31/WBS-Browser-Android-0.1.31-GeckoView-arm64.apk",
-      "sizeBytes": 108260934,
-      "sha256": "561c895152fe2433b7717d6660bd98f38b6f7f65aa251dca99bd6efcabc7d95b",
+      "versionCode": 40,
+      "versionName": "0.1.32",
+      "apkUrl": "https://github.com/woparh/wbs-browser/releases/download/v0.1.32/WBS-Browser-Android-0.1.32-GeckoView-arm64.apk",
+      "sizeBytes": 108306189,
+      "sha256": "4068de91ba1ce217704a28c60b56d9cf3d8ae4def3f3e961bf0dd7edb86ef703",
       "changes": [
-        "Красные предупреждения с SVG и стабильным положением без сдвига сайта. | EN: Red SVG warnings in a stable overlay without page shifts.",
-        "Подробности ошибки перевода, безопасный код, повтор и смена языка. | EN: Translation error details, safe code, retry and language change.",
-        "GeckoView: компактный патч от 0.1.30. | EN: Small patch from 0.1.30."
+        "Улучшено сохранение открытых страниц при обрыве связи. | EN: Better retention of open pages when the connection drops.",
+        "Вкладки восстанавливаются после сбоя движка без удаления страницы. | EN: Tabs recover from renderer failures without being removed.",
+        "Lite: используется локальный кеш при отсутствии сети. | EN: Lite uses the local cache when offline."
       ]
     }
   }
