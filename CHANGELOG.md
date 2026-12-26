@@ -1,5 +1,19 @@
 # История версий / Changelog
 
+## [0.1.32](https://github.com/woparh/wbs-browser/releases/tag/v0.1.32) — 26 декабря 2026
+
+- Улучшено сохранение открытой страницы при обрыве связи и восстановление вкладки после сбоя движка.
+- Lite: работа с локальным кешем ранее загруженных страниц без сети.
+- GeckoView: компактный патч с 0.1.31 около 3,39 МБ.
+
+### English
+
+- Improved behavior when a connection drops and tab recovery after renderer failures.
+- Lite can use the local cache when offline.
+- GeckoView: compact update from 0.1.31, about 3.39 MB.
+
+---
+
 ## 0.1.3 — 23 декабря 2026
 
 - Компактное меню с фирменным объёмным логотипом.
