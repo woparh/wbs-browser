@@ -15,8 +15,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Test browser core
         run: swift test --package-path ios
-      - name: Build unsigned simulator app
-        run: xcodebuild -project ios/WBSBrowser.xcodeproj -scheme WBSBrowser -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/wbs-build" CODE_SIGNING_ALLOWED=NO build
+      - name: Build locally signed simulator app
+        run: xcodebuild -project ios/WBSBrowser.xcodeproj -scheme WBSBrowser -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/wbs-build" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- ENABLE_DEBUG_DYLIB=NO build
       - name: Launch on iPhone simulator
         run: |
           DEVICE=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; print(next(d["udid"] for ds in json.load(sys.stdin)["devices"].values() for d in ds if d["name"].startswith("iPhone")))')
@@ -26,13 +26,15 @@ jobs:
           xcrun simctl install "$DEVICE" "$APP"
           xcrun simctl launch "$DEVICE" ru.wopblockstudio.browser.ios
           mkdir -p "$RUNNER_TEMP/wbs-output"
-          sleep 5
+          sleep 15
+          xcrun simctl spawn "$DEVICE" launchctl list | grep -F 'ru.wopblockstudio.browser.ios' || true
+          xcrun simctl spawn "$DEVICE" log show --last 1m --style compact --predicate 'process == "WBSBrowser"' > "$RUNNER_TEMP/wbs-output/launch.log" || true
           xcrun simctl io "$DEVICE" screenshot "$RUNNER_TEMP/wbs-output/first-launch.png"
           ditto -c -k --keepParent "$APP" "$RUNNER_TEMP/wbs-output/WBSBrowser-simulator.zip"
           echo "WBS_SIMULATOR=$DEVICE" >> "$GITHUB_ENV"
       - name: Exercise tabs, settings and restart on simulator
         run: |
-          xcodebuild -project ios/WBSBrowser.xcodeproj -scheme WBSBrowser -configuration Debug -destination "id=$WBS_SIMULATOR" -derivedDataPath "$RUNNER_TEMP/wbs-build" -resultBundlePath "$RUNNER_TEMP/wbs-output/BrowserUITests.xcresult" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO test
+          xcodebuild -project ios/WBSBrowser.xcodeproj -scheme WBSBrowser -configuration Debug -destination "id=$WBS_SIMULATOR" -derivedDataPath "$RUNNER_TEMP/wbs-build" -resultBundlePath "$RUNNER_TEMP/wbs-output/BrowserUITests.xcresult" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- ENABLE_DEBUG_DYLIB=NO test
       - uses: actions/upload-artifact@v4
         if: always()
         with:

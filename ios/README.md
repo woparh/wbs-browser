@@ -12,7 +12,7 @@
 
 ```sh
 swift test --package-path ios
-xcodebuild -project ios/WBSBrowser.xcodeproj -scheme WBSBrowser -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
+xcodebuild -project ios/WBSBrowser.xcodeproj -scheme WBSBrowser -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- ENABLE_DEBUG_DYLIB=NO build
 ```
 
 Source preview: native SwiftUI and WKWebView, iOS 18+. Not an installable iPhone release. Simulator build and real-device validation are separate. See the Russian feature and limitation list above. The existing Android release and update feed remain unchanged.
