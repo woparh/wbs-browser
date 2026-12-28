@@ -1,5 +1,21 @@
 # История версий / Changelog
 
+## [0.1.33](https://github.com/woparh/wbs-browser/releases/tag/v0.1.33) — 28 декабря 2026
+
+- Убраны фиксированные ограничения на размер файла и общий объём загрузок.
+- Длительное скачивание не прерывается по общему времени, пока поступают данные.
+- Улучшена обработка медленного соединения и проверка свободного места.
+- GeckoView: компактный патч с 0.1.32 около 3,39 МБ.
+
+### English
+
+- Removed fixed per-file and total download limits.
+- Active transfers no longer stop at a fixed overall timeout.
+- Improved handling of slow connections and available storage checks.
+- GeckoView: compact update from 0.1.32, about 3.39 MB.
+
+---
+
 ## [0.1.32](https://github.com/woparh/wbs-browser/releases/tag/v0.1.32) — 26 декабря 2026
 
 - Улучшено сохранение открытой страницы при обрыве связи и восстановление вкладки после сбоя движка.
