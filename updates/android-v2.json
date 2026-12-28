@@ -3,28 +3,28 @@
   "editions": {
     "lite": {
       "packageId": "ru.wopblockstudio.nextandroid.lite",
-      "versionCode": 40,
-      "versionName": "0.1.32-lite",
-      "apkUrl": "https://github.com/woparh/wbs-browser/releases/download/v0.1.32/WBS-Browser-Android-0.1.32-Lite.apk",
+      "versionCode": 41,
+      "versionName": "0.1.33-lite",
+      "apkUrl": "https://github.com/woparh/wbs-browser/releases/download/v0.1.33/WBS-Browser-Android-0.1.33-Lite.apk",
       "sizeBytes": 33842911,
-      "sha256": "38e838bced52bb7b2cdce0fd20859269b24c3e6415c3ef85b63e77b2c90058d1",
+      "sha256": "fc7892853e0faadca26d3b682450ef0328181a12e2a0de694677a85e810a5c40",
       "changes": [
-        "Улучшено сохранение открытых страниц при обрыве связи. | EN: Better retention of open pages when the connection drops.",
-        "Вкладки восстанавливаются после сбоя движка без удаления страницы. | EN: Tabs recover from renderer failures without being removed.",
-        "Lite: используется локальный кеш при отсутствии сети. | EN: Lite uses the local cache when offline."
+        "Убраны ограничения на размер файла и общий объём загрузок. | EN: Removed fixed per-file and total download size limits.",
+        "Длительное скачивание больше не прерывается по общему таймеру при поступлении данных. | EN: Active downloads no longer stop at a fixed overall timeout.",
+        "Браузер проверяет свободное место перед скачиванием. | EN: The browser checks available storage before downloading."
       ]
     },
     "gecko": {
       "packageId": "ru.wopblockstudio.nextandroid",
-      "versionCode": 40,
-      "versionName": "0.1.32",
-      "apkUrl": "https://github.com/woparh/wbs-browser/releases/download/v0.1.32/WBS-Browser-Android-0.1.32-GeckoView-arm64.apk",
+      "versionCode": 41,
+      "versionName": "0.1.33",
+      "apkUrl": "https://github.com/woparh/wbs-browser/releases/download/v0.1.33/WBS-Browser-Android-0.1.33-GeckoView-arm64.apk",
       "sizeBytes": 108306189,
-      "sha256": "4068de91ba1ce217704a28c60b56d9cf3d8ae4def3f3e961bf0dd7edb86ef703",
+      "sha256": "330fbe0daa9dbd8204baaa3a5a368c91fbfb38418f21cebe48c4af8bec467792",
       "changes": [
-        "Улучшено сохранение открытых страниц при обрыве связи. | EN: Better retention of open pages when the connection drops.",
-        "Вкладки восстанавливаются после сбоя движка без удаления страницы. | EN: Tabs recover from renderer failures without being removed.",
-        "Lite: используется локальный кеш при отсутствии сети. | EN: Lite uses the local cache when offline."
+        "Убраны ограничения на размер файла и общий объём загрузок. | EN: Removed fixed per-file and total download size limits.",
+        "Длительное скачивание больше не прерывается по общему таймеру при поступлении данных. | EN: Active downloads no longer stop at a fixed overall timeout.",
+        "Браузер проверяет свободное место перед скачиванием. | EN: The browser checks available storage before downloading."
       ]
     }
   }
